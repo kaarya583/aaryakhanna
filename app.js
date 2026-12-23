@@ -238,7 +238,13 @@ function applyContent(data) {
   document.getElementById("hero-name").textContent = name;
 
   const tagEl = document.getElementById("tagline");
-  tagEl.innerHTML = renderTagline(data.tagline) || esc(data.tagline || "");
+  if (data.tagline && String(data.tagline).trim()) {
+    tagEl.innerHTML = renderTagline(data.tagline) || esc(data.tagline);
+    setVisible(tagEl, true);
+  } else {
+    tagEl.innerHTML = "";
+    setVisible(tagEl, false);
+  }
 
   const sub = document.getElementById("hero-subtitle");
   if (data.heroSubtitle) {

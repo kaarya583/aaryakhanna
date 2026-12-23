@@ -5,22 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Aarya Khanna — Statistics, machine learning, and data science. UCLA."
+      content="Aarya Khanna — Statistics & Data Science at UCLA. Projects and notes on spatial statistics, networks, statistical learning, and computational inference."
     />
-    <title>Aarya Khanna — Portfolio</title>
+    <title>Aarya Khanna — Statistics &amp; Data Science</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css?v=2" />
+    <link rel="stylesheet" href="./styles.css?v=4" />
   </head>
   <body>
-    <p id="load-error" class="load-error wrap" hidden>
-      Could not load <code>content.json</code>. Open this site over HTTP (e.g. GitHub Pages) or run a local server in the project folder.
-    </p>
-
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="bg-noise" aria-hidden="true"></div>
     <div class="bg-grid" aria-hidden="true"></div>
 
@@ -30,80 +27,275 @@
         <nav class="nav" aria-label="Primary">
           <a href="#about">About</a>
           <a href="#projects">Projects</a>
-          <a href="#programming">Stack</a>
-          <a href="./projects.html">Deep dives</a>
-          <a href="#contact">Contact</a>
+          <a href="#notes">Notes</a>
+          <a href="#experience">Experience</a>
+          <!-- TODO: Place your latest resume.pdf in the repository root to activate this link -->
+          <a class="nav-cv" id="nav-cv" href="./Resume_Aarya_Khanna.pdf" target="_blank" rel="noopener noreferrer">CV</a>
         </nav>
       </div>
     </header>
 
-    <main id="top">
-      <section class="hero">
+    <p id="load-error" class="load-error wrap" hidden>
+      Showing static fallback content (could not fetch <code>content.json</code> dynamically).
+    </p>
+
+    <main id="main">
+      <section class="hero" id="top" aria-label="Introduction">
         <div class="wrap hero-inner">
           <h1 id="hero-name">Aarya Khanna</h1>
-          <p class="tagline-pipes" id="tagline"></p>
-          <p class="hero-subtitle" id="hero-subtitle"></p>
-          <p class="hero-location" id="hero-location"></p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="./projects.html">View projects</a>
-            <a class="btn btn-ghost" href="#contact">Contact</a>
-            <a
-              class="btn btn-ghost btn-icon"
-              id="hero-github"
-              href="https://github.com/kaarya583"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            >
+          <p class="hero-meta-row">
+            <span id="hero-subtitle">Statistics &amp; Data Science · UCLA</span>
+            <span class="hero-meta-sep" aria-hidden="true">·</span>
+            <span class="hero-location" id="hero-location">St. Louis → Los Angeles</span>
+          </p>
+          <p class="hero-question" id="hero-question">
+            How can mathematical representations reveal underlying structure in complex systems, and how do those representations shape what we can infer?
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">Explore projects</a>
+            <!-- TODO: Place your latest resume.pdf in the repository root -->
+            <a class="btn btn-ghost" id="hero-cv" href="./Resume_Aarya_Khanna.pdf" target="_blank" rel="noopener noreferrer">Resume / CV</a>
+            <span class="hero-inline-links">
+              <a id="hero-github" href="https://github.com/kaarya583" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a id="hero-linkedin" href="https://www.linkedin.com/in/aaryakhanna/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a id="hero-email" href="mailto:kaarya583@gmail.com">Email</a>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading">
+        <div class="wrap">
+          <h2 class="section-heading" id="projects-heading">Projects</h2>
+          <p class="section-intro">
+            Independent and collaborative investigations into spatial dependence, network structure, statistical inference, and semantic representations. Click any project for the full case study.
+          </p>
+          <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by topic"></div>
+
+          <div class="featured-grid" id="featured-projects">
+            <article class="featured-card">
+              <a class="featured-thumb-link" href="./project.html?slug=transit-deserts">
+                <img class="featured-thumb" src="https://raw.githubusercontent.com/kaarya583/transit-deserts/main/outputs/figures/01_accessibility_and_deserts.png" alt="Los Angeles County transit job accessibility map alongside the bottom-tail transit desert mask" loading="lazy" />
+              </a>
+              <div class="featured-body">
+                <p class="project-kind">Independent project</p>
+                <h3 class="featured-title"><a href="./project.html?slug=transit-deserts">Transit Deserts</a></h3>
+                <p class="project-question">Which parts of Los Angeles County are systematically left behind by 30-minute transit access to jobs, and which rail links address structural bottlenecks?</p>
+                <p class="project-approach">Combines Census, LEHD employment, and GTFS transit feeds for a cumulative-opportunity skim, then models the rail network via its graph Laplacian and effective resistance.</p>
+                <p class="project-finding"><span class="project-finding-label">Finding</span>Across 2,498 tracts and 4.48M jobs, 30-minute accessibility is sharply skewed (mean 290.7k vs. median 186.3k jobs), flagging 23.1% of tracts as transit deserts.</p>
+                <div class="project-card-foot">
+                  <div class="tech"><span>Graph Laplacian</span><span>Effective Resistance</span><span>Spatial Accessibility</span><span>GTFS / LEHD</span></div>
+                  <div class="project-actions">
+                    <a class="project-case-link" href="./project.html?slug=transit-deserts">Read case study →</a>
+                    <a class="project-repo-link" href="https://github.com/kaarya583/transit-deserts" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="featured-card">
+              <a class="featured-thumb-link" href="./project.html?slug=vertical-los-angeles">
+                <img class="featured-thumb" src="https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/kriging_surface.png" alt="Universal kriging predicted building height surface and prediction variance across Los Angeles" loading="lazy" />
+              </a>
+              <div class="featured-body">
+                <p class="project-kind">Independent project</p>
+                <h3 class="featured-title"><a href="./project.html?slug=vertical-los-angeles">Vertical Los Angeles</a></h3>
+                <p class="project-question">How can discrete building footprints be modeled as a continuous height field with explicit uncertainty, and how does modeled skyline potential align with employment trends?</p>
+                <p class="project-approach">Fits empirical variograms and universal kriging on metric coordinates, extends to regression-kriging with zoning, transit, and Census covariates, and overlays 2010–2023 LEHD job trends.</p>
+                <p class="project-finding"><span class="project-finding-label">Finding</span>Regression-kriging lowers height RMSE from 9.88 m to 8.20 m; distance regularization shifts top candidate zones from Downtown LA and Westwood toward Long Beach and Burbank/Glendale.</p>
+                <div class="project-card-foot">
+                  <div class="tech"><span>Geostatistics</span><span>Regression-Kriging</span><span>Variograms</span><span>Spatiotemporal Scoring</span></div>
+                  <div class="project-actions">
+                    <a class="project-case-link" href="./project.html?slug=vertical-los-angeles">Read case study →</a>
+                    <a class="project-repo-link" href="https://github.com/kaarya583/verticalLA" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="featured-card">
+              <a class="featured-thumb-link" href="./project.html?slug=traffic-collision-geostatistics">
+                <img class="featured-thumb" src="./images/traffic/crash_density_contour.png" alt="High-resolution ordinary kriging contour raster map of Los Angeles traffic crash density" loading="lazy" />
+              </a>
+              <div class="featured-body">
+                <p class="project-kind">Coursework project (UCLA Applied Geostatistics)</p>
+                <h3 class="featured-title"><a href="./project.html?slug=traffic-collision-geostatistics">Traffic Collision Geostatistics</a></h3>
+                <p class="project-question">How strongly do Los Angeles traffic collisions cluster across space, and how much do spatial covariance models and cyclic covariates improve risk interpolation over IDW?</p>
+                <p class="project-approach">Aggregates 532,630 LA crashes onto 487 grid lattices (~1.5 km), tests Moran's I and Geary's C, fits variograms, and compares IDW, ordinary, universal, and ordinary co-kriging.</p>
+                <p class="project-finding"><span class="project-finding-label">Finding</span>Strong spatial dependence (Moran's I = 0.713, Geary's C = 0.287, range ~22 km); exponential WLS ordinary co-kriging with victim age and cyclic time achieves the lowest cross-validation PRESS (329.96).</p>
+                <div class="project-card-foot">
+                  <div class="tech"><span>Moran's I &amp; Geary's C</span><span>Variogram Fitting</span><span>Co-Kriging</span><span>Cross-Validation</span></div>
+                  <div class="project-actions">
+                    <a class="project-case-link" href="./project.html?slug=traffic-collision-geostatistics">Read case study →</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="featured-card">
+              <a class="featured-thumb-link" href="./project.html?slug=gpu-supply-chain-network">
+                <img class="featured-thumb" src="./images/gpu/transport_network.png" alt="Global candidate physical facilities and modeled multimodal transport connections for GPU manufacturing" loading="lazy" />
+              </a>
+              <div class="featured-body">
+                <p class="project-kind">Collaborative / coursework project</p>
+                <h3 class="featured-title"><a href="./project.html?slug=gpu-supply-chain-network">GPU Supply Chain Network</a></h3>
+                <p class="project-question">How is a modern GPU supply chain structured across bills of materials, semiconductor processes, and physical transport hubs, and where do topological bottlenecks arise?</p>
+                <p class="project-approach">Unifies a 609-part representative RTX 5080-class BOM with Georgetown CSET ETO semiconductor data and models a 48-node, 72-edge multimodal transport graph with explicit evidence tiers.</p>
+                <p class="project-finding"><span class="project-finding-label">Finding</span>Forms 1 weakly connected component (diameter 8, effective diameter 4.0) with 0 triangles and largest SCC = 1, reflecting a sparse, acyclic supply flow vulnerable to single-hub bottlenecks.</p>
+                <div class="project-card-foot">
+                  <div class="tech"><span>Network Topology</span><span>Supply Chain Graphs</span><span>Data Integration</span><span>Evidence Modeling</span></div>
+                  <div class="project-actions">
+                    <a class="project-case-link" href="./project.html?slug=gpu-supply-chain-network">Read case study →</a>
+                    <a class="project-repo-link" href="https://github.com/tianliu11/gpu-supply-chain-database" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <h3 class="section-subhead" id="additional-heading">Additional projects</h3>
+          <div class="additional-grid" id="additional-projects">
+            <article class="additional-card">
+              <p class="project-kind">Collaborative project (UCLA DataRes)</p>
+              <h4 class="additional-title"><a href="./project.html?slug=courseplanner-ai">BruinPlanner</a></h4>
+              <p class="project-approach">Retrieval-augmented UCLA course assistant pairing semantic embeddings in Pinecone with cosine-similarity match scoring and a Streamlit chat UI.</p>
+              <div class="project-card-foot">
+                <div class="tech"><span>RAG</span><span>Vector Embeddings</span><span>Cosine Similarity</span></div>
+                <div class="project-actions">
+                  <a class="project-case-link" href="./project.html?slug=courseplanner-ai">Read case study →</a>
+                  <a class="project-repo-link" href="https://github.com/kaarya583/DataResRAG" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="additional-card">
+              <p class="project-kind">Independent experimentation</p>
+              <h4 class="additional-title"><a href="./project.html?slug=clean-your-dishes">Clean Your Dishes</a></h4>
+              <p class="project-approach">Kitchen-sink video analyzer using GroundingDINO, SAM segmentation masks, and a calibrated sink polygon to classify dishes as in-sink versus outside.</p>
+              <div class="project-card-foot">
+                <div class="tech"><span>GroundingDINO</span><span>SAM</span><span>OpenCV</span></div>
+                <div class="project-actions">
+                  <a class="project-case-link" href="./project.html?slug=clean-your-dishes">Read case study →</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="additional-card">
+              <p class="project-kind">Collaborative research prototype (UCLA DataRes)</p>
+              <h4 class="additional-title"><a href="./project.html?slug=analogy-llm">Analogy LLM</a></h4>
+              <p class="project-approach">RLAIF exploration translating abstract math concepts into cross-disciplinary analogies while testing reward-model faithfulness against fluency bias.</p>
+              <div class="project-card-foot">
+                <div class="tech"><span>RLAIF</span><span>PPO</span><span>Reward Modeling</span></div>
+                <div class="project-actions">
+                  <a class="project-case-link" href="./project.html?slug=analogy-llm">Read case study →</a>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
       <section id="about" aria-labelledby="about-heading">
-        <div class="wrap section-inner">
+        <div class="wrap">
           <h2 class="section-heading" id="about-heading">About</h2>
-          <div class="about-text prose" id="about-body"></div>
+          <div class="about-text" id="about-body">
+            <p>
+              I am a Statistics &amp; Data Science student at UCLA drawn to problems where observations are linked rather than independent. Across coursework, research, and independent projects, I keep returning to the same thread: how choosing a representation, distance metric, or dependence model determines what a statistical method can actually see.
+            </p>
+            <p>
+              That curiosity connects areas that are often taught separately. Spatial statistics and geostatistics treat proximity as covariance; networks turn relationships into graphs and spectra; clustering and manifold learning look for lower-dimensional organization when labels do not exist; stochastic processes and computational inference ask how to reason when distributions are intractable or data are incomplete; and language models encode semantic structure in high-dimensional spaces where geometry and meaning do not always align.
+            </p>
+            <p>
+              I care as much about assumptions, validation, and where a model breaks down as I do about predictive accuracy. Most of the projects here are exploratory investigations aimed at understanding a system clearly enough to ask better next questions.
+            </p>
+          </div>
+          <p class="about-tools" id="about-tools">
+            <strong>Tools</strong>
+            Python (NumPy, SciPy, scikit-learn, PyTorch, GeoPandas, GSTools, NetworkX, OpenCV), R, SQL, LangChain, Pinecone, Tableau
+          </p>
         </div>
       </section>
 
-      <section id="projects" aria-labelledby="projects-heading">
-        <div class="wrap section-inner">
-          <h2 class="section-heading" id="projects-heading">Projects</h2>
-          <p class="section-intro">Short summaries below. <a href="./projects.html">Deep dives</a> cover methods, frameworks, and figures in full.</p>
-          <div class="project-filters" id="project-filters" role="group" aria-label="Filter projects by topic"></div>
-          <div id="projects-grid"></div>
+      <section id="notes" aria-labelledby="notes-heading">
+        <div class="wrap">
+          <h2 class="section-heading" id="notes-heading">Notes &amp; Explorations</h2>
+          <p class="section-intro" id="notes-intro">
+            Short working notes and questions I am actively studying. Each topic connects recurring mathematical ideas across the projects above.
+          </p>
+          <div class="notes-grid" id="notes-grid">
+            <article class="note-card">
+              <span class="note-theme">Graphs &amp; Geometry</span>
+              <h3 class="note-title">Effective resistance and graph distance</h3>
+              <p class="note-summary">Why shortest-path distance misses redundancy and bottleneck sensitivity, and how Laplacian pseudoinverses measure connectivity across parallel routes.</p>
+              <span class="note-status">Working note · planned</span>
+            </article>
+            <article class="note-card">
+              <span class="note-theme">Spatial Statistics</span>
+              <h3 class="note-title">Spatial covariance and Gaussian processes</h3>
+              <p class="note-summary">Connecting empirical variograms, Matérn kernels, and kriging variance to modern Gaussian process regression and spatial uncertainty.</p>
+              <span class="note-status">Working note · planned</span>
+            </article>
+            <article class="note-card">
+              <span class="note-theme">Manifolds &amp; Clustering</span>
+              <h3 class="note-title">Graph Laplacians and manifold learning</h3>
+              <p class="note-summary">How affinity graph construction and spectral embeddings reveal low-dimensional structure when data live near curved spaces.</p>
+              <span class="note-status">Working note · planned</span>
+            </article>
+            <article class="note-card">
+              <span class="note-theme">Stochastic Processes</span>
+              <h3 class="note-title">Langevin dynamics, sampling, and diffusion</h3>
+              <p class="note-summary">Exploring how continuous-time stochastic differential equations link MCMC sampling, score matching, and generative diffusion.</p>
+              <span class="note-status">Working note · planned</span>
+            </article>
+          </div>
         </div>
       </section>
 
-      <section id="programming" aria-labelledby="programming-heading">
-        <div class="wrap section-inner">
-          <h2 class="section-heading" id="programming-heading">Programming</h2>
-          <div class="skill-panels" id="programming-body"></div>
-        </div>
-      </section>
-
-      <section id="contact" aria-labelledby="contact-heading">
-        <div class="wrap section-inner">
-          <h2 class="section-heading" id="contact-heading">Contact</h2>
-          <div class="contact-block" id="contact-body"></div>
+      <section id="experience" aria-labelledby="experience-heading">
+        <div class="wrap">
+          <h2 class="section-heading" id="experience-heading">Beyond Independent Projects</h2>
+          <p class="section-intro">
+            Applied and research settings where these same statistical questions showed up under real operational and scientific constraints.
+          </p>
+          <div class="experience-brief-grid" id="experience-brief">
+            <article class="exp-brief-card">
+              <h3 class="exp-brief-org">LPL Financial</h3>
+              <p class="exp-brief-role">Data Science Intern</p>
+              <p class="exp-brief-text">Worked on client-level asset attrition forecasting across heterogeneous withdrawal trajectories using local similarity, decaying regression, and walk-forward validation. The problem connected nonparametric local modeling to practical decision-making under temporal uncertainty.</p>
+            </article>
+            <article class="exp-brief-card">
+              <h3 class="exp-brief-org">AFB International</h3>
+              <p class="exp-brief-role">Data Science Intern</p>
+              <p class="exp-brief-text">Built flavor-preference models alongside classical experimental design, statistical power analysis, and uncertainty-guided trial selection. Working where every new observation carries a physical cost shifted my focus from learning from fixed datasets to deciding what evidence to collect next.</p>
+            </article>
+            <article class="exp-brief-card">
+              <h3 class="exp-brief-org">UCLA Artificial Intelligence &amp; Cultural Heritage Lab</h3>
+              <p class="exp-brief-role">Research Intern</p>
+              <p class="exp-brief-text">Explored unsupervised clustering, contextual pronoun disambiguation, and theme extraction across large-scale historical testimony without ground-truth labels. It sharpened my interest in how representation choices and similarity metrics govern whether mathematical clusters reflect real human meaning.</p>
+            </article>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>
+    <footer class="site-footer" id="contact">
+      <div class="wrap footer-inner">
+        <p style="margin: 0;">
           © <span id="year"></span>
           <span id="footer-name">Aarya Khanna</span>
-          <span class="footer-dot">·</span>
-          <a href="https://pages.github.com/">GitHub Pages</a>
         </p>
+        <div class="footer-links" id="footer-links">
+          <a href="mailto:kaarya583@gmail.com">kaarya583@gmail.com</a>
+          <a href="https://github.com/kaarya583" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/aaryakhanna/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="./Resume_Aarya_Khanna.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        </div>
       </div>
     </footer>
 
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
     </script>
-    <script src="./app.js?v=3" defer></script>
+    <script src="./app.js?v=4" defer></script>
   </body>
 </html>

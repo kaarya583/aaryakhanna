@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Project case study by Aarya Khanna — UCLA Statistics & Data Science."
+    />
+    <title>Project Case Study — Aarya Khanna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Outfit:wght@300;400;500;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./styles.css?v=4" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="bg-noise" aria-hidden="true"></div>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="wrap">
+        <a href="./index.html" class="logo" id="site-name">Aarya Khanna</a>
+        <nav class="nav" aria-label="Primary">
+          <a href="./index.html#about">About</a>
+          <a href="./index.html#projects" aria-current="page">Projects</a>
+          <a href="./index.html#notes">Notes</a>
+          <a href="./index.html#experience">Experience</a>
+          <!-- TODO: Place your latest resume.pdf in the repository root -->
+          <a class="nav-cv" id="nav-cv" href="./Resume_Aarya_Khanna.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="case-main">
+      <div class="wrap">
+        <a class="case-back" href="./index.html#projects">← Back to all projects</a>
+        <div id="case-root">
+          <p class="muted">Loading case study…</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p style="margin: 0;">
+          © <span id="year"></span>
+          <span id="footer-name">Aarya Khanna</span>
+        </p>
+        <div class="footer-links" id="footer-links">
+          <a href="./index.html#projects">All projects</a>
+          <a href="mailto:kaarya583@gmail.com">kaarya583@gmail.com</a>
+          <a href="https://github.com/kaarya583" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/aaryakhanna/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="./Resume_Aarya_Khanna.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      class="lightbox"
+      id="figure-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Expanded figure"
+      hidden
+    >
+      <div class="lightbox-backdrop" data-lightbox-close></div>
+      <button
+        type="button"
+        class="lightbox-close"
+        aria-label="Close expanded figure"
+        data-lightbox-close
+      >
+        ×
+      </button>
+      <div class="lightbox-content">
+        <img class="lightbox-img" id="lightbox-img" alt="" />
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <script src="./project.js?v=4" defer></script>
+  </body>
+</html>

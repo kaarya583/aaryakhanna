@@ -1,5 +1,6 @@
 /**
- * Loads copy from content.json. Edit content.json for all text and links.
+ * Homepage enhancer — hydrates from content.json and wires interactive topic filtering.
+ * Essential homepage content already exists as static HTML in index.html for resilience.
  */
 
 function esc(s) {
@@ -8,184 +9,107 @@ function esc(s) {
   return d.innerHTML;
 }
 
-function renderTagline(tagline) {
-  if (!tagline) return "";
-  const parts = tagline.split("|").map((s) => s.trim()).filter(Boolean);
-  return parts
-    .map(
-      (p, i) =>
-        `<span class="pipe-seg">${esc(p)}</span>${
-          i < parts.length - 1
-            ? '<span class="pipe-sep" aria-hidden="true">|</span>'
-            : ""
-        }`
-    )
-    .join("");
-}
-
-function renderContact(contact) {
-  const items = [];
-  if (contact.email && String(contact.email).trim()) {
-    items.push(
-      `<li><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>`
-    );
-  }
-  if (contact.github) {
-    items.push(
-      `<li><a href="${esc(contact.github)}" target="_blank" rel="noopener noreferrer">GitHub</a></li>`
-    );
-  }
-  if (contact.linkedin && contact.linkedin.trim()) {
-    items.push(
-      `<li><a href="${esc(contact.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>`
-    );
-  }
-  return items.length
-    ? `<ul class="contact-list">${items.join("")}</ul>`
-    : "<p>Add contact details in <code>content.json</code>.</p>";
-}
-
-function renderExperience(items) {
-  if (!items || !items.length) {
-    return "<p class=\"muted\">Add <code>experience</code> in <code>content.json</code>.</p>";
-  }
-  return items
-    .map((job) => {
-      const highs = (job.highlights || [])
-        .map((h) => `<li>${esc(h)}</li>`)
-        .join("");
-      const soft =
-        job.software && String(job.software).trim()
-          ? `<p class="exp-meta"><span class="exp-meta-label">Software</span> ${esc(job.software)}</p>`
-          : "";
-      const meth =
-        job.methods && String(job.methods).trim()
-          ? `<p class="exp-meta"><span class="exp-meta-label">Statistics &amp; ML</span> ${esc(job.methods)}</p>`
-          : "";
-      return `
-        <article class="timeline-card">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div class="timeline-body">
-            <header class="timeline-head">
-              <h3>${esc(job.role || "")}</h3>
-              <p class="org">${esc(job.organization || "")}</p>
-            </header>
-            <ul class="exp-highlights">${highs}</ul>
-            ${soft}
-            ${meth}
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-}
-
-function renderProgramming(prog) {
-  if (!prog) return "";
-  return `
-    <div class="skill-panel">
-      <h3 class="skill-panel-title">Languages &amp; platforms</h3>
-      <p class="skill-panel-text">${esc(prog.languages || "")}</p>
-    </div>
-    <div class="skill-panel">
-      <h3 class="skill-panel-title">Libraries &amp; frameworks</h3>
-      <p class="skill-panel-text">${esc(prog.libraries || "")}</p>
-    </div>
-  `;
-}
-
-function renderProjectDetails(p) {
-  // Support bullets, highlights (same shape as experience), or a single string.
-  // Prefer non-empty array if both keys exist.
-  let raw = null;
-  if (Array.isArray(p.bullets) && p.bullets.length) raw = p.bullets;
-  else if (Array.isArray(p.highlights) && p.highlights.length) raw = p.highlights;
-
-  let lines = [];
-  if (Array.isArray(raw) && raw.length) {
-    lines = raw;
-  } else if (typeof raw === "string" && raw.trim()) {
-    lines = [raw];
-  }
-  if (lines.length) {
-    const items = lines.map((b) => `<li>${esc(b)}</li>`).join("");
-    return `<ul class="project-bullets">${items}</ul>`;
-  }
-  if (p.description && String(p.description).trim()) {
-    return `<p class="desc">${esc(p.description)}</p>`;
-  }
-  return "";
-}
-
-function slugify(title) {
-  return String(title || "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
-
-function renderProjects(projects) {
-  if (!projects || !projects.length) {
-    return "<p class=\"muted\">Add projects in <code>content.json</code>.</p>";
-  }
-  const items = projects
-    .map((p, i) => {
-      const tech = (p.tech || [])
-        .map((t) => `<span>${esc(t)}</span>`)
-        .join("");
-      const repo = p.links?.repo && String(p.links.repo).trim()
-        ? `<a href="${esc(p.links.repo)}" target="_blank" rel="noopener noreferrer">Code</a>`
-        : "";
-      const demo =
-        p.links?.demo && String(p.links.demo).trim()
-          ? `<a href="${esc(p.links.demo)}" target="_blank" rel="noopener noreferrer">Live demo</a>`
-          : "";
-      const links = [demo, repo].filter(Boolean).join("");
-      const body = renderProjectDetails(p);
-      const num = String(i + 1).padStart(2, "0");
-      const slug = p.slug || slugify(p.title);
-      const deepHref = `./projects.html#${encodeURIComponent(slug)}`;
-      return `
-        <li class="project-list-item">
-          <span class="project-list-num" aria-hidden="true">${num}</span>
-          <div class="project-list-body">
-            <h3 class="project-list-title">
-              <a class="project-list-title-link" href="${esc(deepHref)}">${esc(p.title || "Untitled")}</a>
-            </h3>
-            ${body}
-            ${tech ? `<div class="tech project-list-tech">${tech}</div>` : ""}
-            <div class="project-list-actions">
-              ${links ? `<div class="project-links">${links}</div>` : ""}
-              <a class="project-read-more" href="${esc(deepHref)}">Deep dive <span aria-hidden="true">→</span></a>
-            </div>
-          </div>
-        </li>
-      `;
-    })
-    .join("");
-  return `<ol class="projects-list">${items}</ol>`;
-}
-
-function getProjectTopics(p) {
+function getTopics(p) {
   if (Array.isArray(p.topics) && p.topics.length) return p.topics;
-  if (Array.isArray(p.tech) && p.tech.length) return p.tech;
+  if (Array.isArray(p.tags) && p.tags.length) return p.tags;
   return [];
 }
 
-function setupProjectFilters(projects) {
-  const filterEl = document.getElementById("project-filters");
-  const gridEl = document.getElementById("projects-grid");
-  if (!gridEl) return;
+function projectHref(p) {
+  return `./project.html?slug=${encodeURIComponent(p.slug || "")}`;
+}
 
-  if (!filterEl || !Array.isArray(projects) || !projects.length) {
-    gridEl.innerHTML = renderProjects(projects);
-    return;
-  }
+function renderFeaturedCard(p) {
+  const href = projectHref(p);
+  const thumb = p.thumbnail
+    ? `<a class="featured-thumb-link" href="${esc(href)}">
+         <img class="featured-thumb" src="${esc(p.thumbnail)}" alt="${esc(p.thumbnailAlt || p.title)}" loading="lazy" />
+       </a>`
+    : "";
+  const kind = p.kind ? `<p class="project-kind">${esc(p.kind)}</p>` : "";
+  const question = p.question
+    ? `<p class="project-question">${esc(p.question)}</p>`
+    : "";
+  const approach = p.approach
+    ? `<p class="project-approach">${esc(p.approach)}</p>`
+    : "";
+  const finding = p.finding
+    ? `<p class="project-finding"><span class="project-finding-label">Finding</span>${esc(p.finding)}</p>`
+    : "";
+  const tags = (p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
+  const repo =
+    p.links?.repo && String(p.links.repo).trim()
+      ? `<a class="project-repo-link" href="${esc(p.links.repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>`
+      : "";
+
+  return `
+    <article class="featured-card">
+      ${thumb}
+      <div class="featured-body">
+        ${kind}
+        <h3 class="featured-title"><a href="${esc(href)}">${esc(p.title)}</a></h3>
+        ${question}
+        ${approach}
+        ${finding}
+        <div class="project-card-foot">
+          ${tags ? `<div class="tech">${tags}</div>` : ""}
+          <div class="project-actions">
+            <a class="project-case-link" href="${esc(href)}">Read case study →</a>
+            ${repo}
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderAdditionalCard(p) {
+  const href = projectHref(p);
+  const kind = p.kind ? `<p class="project-kind">${esc(p.kind)}</p>` : "";
+  const question = p.question
+    ? `<p class="project-question">${esc(p.question)}</p>`
+    : "";
+  const approach = p.approach
+    ? `<p class="project-approach">${esc(p.approach)}</p>`
+    : "";
+  const finding = p.finding
+    ? `<p class="project-finding"><span class="project-finding-label">Note</span>${esc(p.finding)}</p>`
+    : "";
+  const tags = (p.tags || []).map((t) => `<span>${esc(t)}</span>`).join("");
+  const repo =
+    p.links?.repo && String(p.links.repo).trim()
+      ? `<a class="project-repo-link" href="${esc(p.links.repo)}" target="_blank" rel="noopener noreferrer">GitHub</a>`
+      : "";
+
+  return `
+    <article class="additional-card">
+      ${kind}
+      <h4 class="additional-title"><a href="${esc(href)}">${esc(p.title)}</a></h4>
+      ${question}
+      ${approach}
+      ${finding}
+      <div class="project-card-foot">
+        ${tags ? `<div class="tech">${tags}</div>` : ""}
+        <div class="project-actions">
+          <a class="project-case-link" href="${esc(href)}">Read case study →</a>
+          ${repo}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function setupProjects(projects) {
+  const filterEl = document.getElementById("project-filters");
+  const featuredEl = document.getElementById("featured-projects");
+  const additionalEl = document.getElementById("additional-projects");
+  const additionalHeading = document.getElementById("additional-heading");
+  if (!featuredEl || !additionalEl) return;
 
   const seen = new Set();
   const topics = [];
   projects.forEach((p) => {
-    getProjectTopics(p).forEach((t) => {
+    getTopics(p).forEach((t) => {
       if (!seen.has(t)) {
         seen.add(t);
         topics.push(t);
@@ -199,116 +123,167 @@ function setupProjectFilters(projects) {
     const filtered =
       active === "All"
         ? projects
-        : projects.filter((p) => getProjectTopics(p).includes(active));
+        : projects.filter((p) => getTopics(p).includes(active));
 
-    const buttons = ["All", ...topics]
-      .map((label) => {
-        const isOn = label === active;
-        const count =
-          label === "All"
-            ? projects.length
-            : projects.filter((p) => getProjectTopics(p).includes(label)).length;
-        return `<button type="button" class="filter-pill${isOn ? " is-active" : ""}" data-filter="${esc(label)}" aria-pressed="${isOn ? "true" : "false"}">${esc(label)} <span class="filter-count">${count}</span></button>`;
-      })
-      .join("");
+    const featured = filtered.filter((p) => p.featured);
+    const additional = filtered.filter((p) => !p.featured);
 
-    filterEl.innerHTML = buttons;
-    gridEl.innerHTML = renderProjects(filtered);
+    if (filterEl) {
+      filterEl.innerHTML = ["All", ...topics]
+        .map((label) => {
+          const isOn = label === active;
+          const count =
+            label === "All"
+              ? projects.length
+              : projects.filter((p) => getTopics(p).includes(label)).length;
+          return `<button type="button" class="filter-pill${isOn ? " is-active" : ""}" data-filter="${esc(label)}" aria-pressed="${isOn ? "true" : "false"}">${esc(label)} <span class="filter-count">${count}</span></button>`;
+        })
+        .join("");
+    }
+
+    featuredEl.innerHTML = featured.map(renderFeaturedCard).join("");
+    featuredEl.hidden = featured.length === 0;
+
+    additionalEl.innerHTML = additional.map(renderAdditionalCard).join("");
+    const hasAdditional = additional.length > 0;
+    additionalEl.hidden = !hasAdditional;
+    if (additionalHeading) {
+      additionalHeading.hidden = !hasAdditional;
+      additionalHeading.textContent =
+        featured.length > 0 ? "Additional projects" : "Matching projects";
+    }
   }
 
-  filterEl.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-filter]");
-    if (!btn) return;
-    active = btn.getAttribute("data-filter") || "All";
-    render();
-  });
+  if (filterEl) {
+    filterEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      active = btn.getAttribute("data-filter") || "All";
+      render();
+    });
+  }
 
   render();
 }
 
-function setVisible(el, show) {
-  if (!el) return;
-  el.hidden = !show;
-  el.style.display = show ? "" : "none";
+function renderNotes(notes) {
+  const introEl = document.getElementById("notes-intro");
+  const gridEl = document.getElementById("notes-grid");
+  if (!gridEl || !notes) return;
+
+  if (introEl && notes.intro) introEl.textContent = notes.intro;
+
+  const items = Array.isArray(notes.items) ? notes.items : [];
+  gridEl.innerHTML = items
+    .map((item) => {
+      const titleHtml =
+        item.url && String(item.url).trim()
+          ? `<a href="${esc(item.url)}">${esc(item.title)}</a>`
+          : esc(item.title);
+      return `
+        <article class="note-card">
+          ${item.theme ? `<span class="note-theme">${esc(item.theme)}</span>` : ""}
+          <h3 class="note-title">${titleHtml}</h3>
+          ${item.summary ? `<p class="note-summary">${esc(item.summary)}</p>` : ""}
+          ${item.status ? `<span class="note-status">${esc(item.status)}</span>` : ""}
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderBriefExperience(items) {
+  const el = document.getElementById("experience-brief");
+  if (!el || !Array.isArray(items) || !items.length) return;
+  el.innerHTML = items
+    .map(
+      (job) => `
+      <article class="exp-brief-card">
+        <h3 class="exp-brief-org">${esc(job.organization || "")}</h3>
+        ${job.role ? `<p class="exp-brief-role">${esc(job.role)}</p>` : ""}
+        <p class="exp-brief-text">${esc(job.summary || "")}</p>
+      </article>
+    `
+    )
+    .join("");
 }
 
 function applyContent(data) {
-  const name = data.name || "Portfolio";
-  document.getElementById("site-name").textContent = name;
-  document.getElementById("hero-name").textContent = name;
-
-  const tagEl = document.getElementById("tagline");
-  if (data.tagline && String(data.tagline).trim()) {
-    tagEl.innerHTML = renderTagline(data.tagline) || esc(data.tagline);
-    setVisible(tagEl, true);
-  } else {
-    tagEl.innerHTML = "";
-    setVisible(tagEl, false);
-  }
-
-  const sub = document.getElementById("hero-subtitle");
-  if (data.heroSubtitle) {
-    sub.textContent = data.heroSubtitle;
-    setVisible(sub, true);
-  } else {
-    setVisible(sub, false);
-  }
-
-  const loc = document.getElementById("hero-location");
-  if (data.heroLocation) {
-    loc.textContent = data.heroLocation;
-    setVisible(loc, true);
-  } else {
-    setVisible(loc, false);
-  }
-
-  const gh = document.getElementById("hero-github");
-  if (gh && data.contact?.github) {
-    gh.href = data.contact.github;
-  }
-
-  const aboutEl = document.getElementById("about-body");
-  const paras = data.about || [];
-  aboutEl.innerHTML =
-    paras.map((p) => `<p>${esc(p)}</p>`).join("") ||
-    "<p>Edit <code>about</code> in <code>content.json</code>.</p>";
-
-  const expEl = document.getElementById("experience-body");
-  if (expEl) {
-    expEl.innerHTML = renderExperience(data.experience);
-  }
-  document.getElementById("programming-body").innerHTML = renderProgramming(
-    data.programming
-  );
-  setupProjectFilters(data.projects || []);
-  document.getElementById("contact-body").innerHTML = renderContact(
-    data.contact || {}
-  );
-
+  const name = data.name || "Aarya Khanna";
+  const siteName = document.getElementById("site-name");
+  const heroName = document.getElementById("hero-name");
   const footerName = document.getElementById("footer-name");
+  if (siteName) siteName.textContent = name;
+  if (heroName) heroName.textContent = name;
   if (footerName) footerName.textContent = name;
 
-  document.title = `${name} — Statistics & ML`;
+  const sub = document.getElementById("hero-subtitle");
+  if (sub && data.heroSubtitle) sub.textContent = data.heroSubtitle;
 
-  const meta = document.querySelector('meta[name="description"]');
-  if (meta && data.tagline) {
-    meta.setAttribute(
-      "content",
-      `${name} — ${data.tagline}. ${data.heroSubtitle || ""}`.trim()
-    );
+  const loc = document.getElementById("hero-location");
+  if (loc && data.heroLocation) loc.textContent = data.heroLocation;
+
+  const q = document.getElementById("hero-question");
+  if (q && data.about?.question) q.textContent = data.about.question;
+
+  const cvHref = data.cvUrl || "./Resume_Aarya_Khanna.pdf";
+  ["nav-cv", "hero-cv"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("href", cvHref);
+  });
+
+  if (data.contact) {
+    const gh = document.getElementById("hero-github");
+    const li = document.getElementById("hero-linkedin");
+    const em = document.getElementById("hero-email");
+    if (gh && data.contact.github) gh.href = data.contact.github;
+    if (li && data.contact.linkedin) li.href = data.contact.linkedin;
+    if (em && data.contact.email) em.href = `mailto:${data.contact.email}`;
+
+    const footerLinks = document.getElementById("footer-links");
+    if (footerLinks) {
+      const links = [];
+      if (data.contact.email) {
+        links.push(`<a href="mailto:${esc(data.contact.email)}">${esc(data.contact.email)}</a>`);
+      }
+      if (data.contact.github) {
+        links.push(`<a href="${esc(data.contact.github)}" target="_blank" rel="noopener noreferrer">GitHub</a>`);
+      }
+      if (data.contact.linkedin) {
+        links.push(`<a href="${esc(data.contact.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`);
+      }
+      links.push(`<a href="${esc(cvHref)}" target="_blank" rel="noopener noreferrer">CV</a>`);
+      footerLinks.innerHTML = links.join("");
+    }
   }
+
+  const aboutBody = document.getElementById("about-body");
+  if (aboutBody && Array.isArray(data.about?.paragraphs)) {
+    aboutBody.innerHTML = data.about.paragraphs
+      .map((p) => `<p>${esc(p)}</p>`)
+      .join("");
+  }
+
+  const toolsEl = document.getElementById("about-tools");
+  if (toolsEl && data.about?.toolsSummary) {
+    toolsEl.innerHTML = `<strong>Tools</strong> ${esc(data.about.toolsSummary)}`;
+  }
+
+  setupProjects(data.projects || []);
+  renderNotes(data.notes);
+  renderBriefExperience(data.experience);
 }
 
 async function init() {
   try {
     const res = await fetch("./content.json", { cache: "no-store" });
-    if (!res.ok) throw new Error("Not found");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     applyContent(data);
   } catch (e) {
     const err = document.getElementById("load-error");
     if (err) err.hidden = false;
-    console.error(e);
+    console.error("Dynamic content load failed; static HTML fallback active:", e);
   }
 }
 

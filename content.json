@@ -1,712 +1,831 @@
 {
   "name": "Aarya Khanna",
-  "tagline": "",
-  "heroSubtitle": "Statistics & Data Science @ UCLA",
-  "heroLocation": "St. Louis \u2192 Los Angeles",
-  "about": [
-    "I am a UCLA Statistics & Data Science student interested in how mathematical representations uncover hidden structure, model dependence across space and networks, and support decisions under uncertainty.",
-    "My work sits across statistical learning, geostatistics, network analysis, and computational inference, with recurring interests in clustering, manifold learning, stochastic processes, and interpretability."
+  "heroSubtitle": "Statistics & Data Science · UCLA",
+  "heroLocation": "St. Louis → Los Angeles",
+  "cvUrl": "./Resume_Aarya_Khanna.pdf",
+  "cvReady": true,
+  "about": {
+    "question": "How can mathematical representations reveal underlying structure in complex systems, and how do those representations shape what we can infer?",
+    "paragraphs": [
+      "I am a Statistics & Data Science student at UCLA drawn to problems where observations are linked rather than independent. Across coursework, research, and independent projects, I keep returning to the same thread: how choosing a representation, distance metric, or dependence model determines what a statistical method can actually see.",
+      "That curiosity connects areas that are often taught separately. Spatial statistics and geostatistics treat proximity as covariance; networks turn relationships into graphs and spectra; clustering and manifold learning look for lower-dimensional organization when labels do not exist; stochastic processes and computational inference ask how to reason when distributions are intractable or data are incomplete; and language models encode semantic structure in high-dimensional spaces where geometry and meaning do not always align.",
+      "I care as much about assumptions, validation, and where a model breaks down as I do about predictive accuracy. Most of the projects here are exploratory investigations aimed at understanding a system clearly enough to ask better next questions."
+    ],
+    "toolsSummary": "Python (NumPy, SciPy, scikit-learn, PyTorch, GeoPandas, GSTools, NetworkX, OpenCV), R, SQL, LangChain, Pinecone, Tableau"
+  },
+  "contact": {
+    "email": "kaarya583@gmail.com",
+    "github": "https://github.com/kaarya583",
+    "linkedin": "https://www.linkedin.com/in/aaryakhanna/"
+  },
+  "experience": [
+    {
+      "organization": "LPL Financial",
+      "role": "Data Science Intern",
+      "summary": "Worked on client-level asset attrition forecasting across heterogeneous withdrawal trajectories using local similarity, decaying regression, and walk-forward validation. The problem connected nonparametric local modeling to practical decision-making under temporal uncertainty."
+    },
+    {
+      "organization": "AFB International",
+      "role": "Data Science Intern",
+      "summary": "Built flavor-preference models alongside classical experimental design, statistical power analysis, and uncertainty-guided trial selection. Working where every new observation carries a physical cost shifted my focus from learning from fixed datasets to deciding what evidence to collect next."
+    },
+    {
+      "organization": "UCLA Artificial Intelligence & Cultural Heritage Lab",
+      "role": "Research Intern",
+      "summary": "Explored unsupervised clustering, contextual pronoun disambiguation, and theme extraction across large-scale historical testimony without ground-truth labels. It sharpened my interest in how representation choices and similarity metrics govern whether mathematical clusters reflect real human meaning."
+    }
   ],
-  "programming": {
-    "languages": "Python, SQL, R, C++, Java, Tableau, MATLAB",
-    "libraries": "TensorFlow, PyTorch, scikit-learn, Pandas, NumPy, LangChain, Pinecone, Streamlit, SBERT/OpenAI"
+  "notes": {
+    "intro": "Short working notes and questions I am actively studying. Each topic connects recurring mathematical ideas across the projects above.",
+    "items": [
+      {
+        "title": "Effective resistance and graph distance",
+        "theme": "Networks & Geometry",
+        "summary": "Why electrical resistance on a graph Laplacian captures parallel-path redundancy that shortest-path and Euclidean distances miss.",
+        "status": "In progress"
+      },
+      {
+        "title": "Spatial covariance and Gaussian processes",
+        "theme": "Spatial Statistics",
+        "summary": "Connecting empirical variograms, parametric covariance kernels, and kriging variance to the Gaussian process perspective.",
+        "status": "In progress"
+      },
+      {
+        "title": "Graph Laplacians and manifold learning",
+        "theme": "Structure & Spectra",
+        "summary": "How spectral decomposition and quadratic smoothness link clustering, dimensionality reduction, and neighborhood geometry.",
+        "status": "In progress"
+      },
+      {
+        "title": "Langevin dynamics, sampling, and diffusion",
+        "theme": "Computational Inference",
+        "summary": "Tracing the mathematical bridge from MCMC and Hamiltonian dynamics to score-based stochastic diffusion.",
+        "status": "In progress"
+      },
+      {
+        "title": "Similarity metrics and representations",
+        "theme": "Representation Learning",
+        "summary": "How preprocessing, embedding geometry, and distance functions quietly determine downstream cluster and neighbor structure.",
+        "status": "In progress"
+      },
+      {
+        "title": "Statistical uncertainty and model assumptions",
+        "theme": "Inference",
+        "summary": "Separating epistemic uncertainty from noise, and checking what breaks when independence or stationarity fails.",
+        "status": "In progress"
+      },
+      {
+        "title": "Reward modeling and mathematical reasoning",
+        "theme": "Language Models",
+        "summary": "Where automated preference models help steer explanations and where evaluator bias rewards surface fluency over accuracy.",
+        "status": "In progress"
+      }
+    ]
   },
   "projects": [
     {
       "slug": "transit-deserts",
       "title": "Transit Deserts",
+      "featured": true,
+      "kind": "Independent project",
+      "status": "Completed",
       "topics": [
         "Geospatial",
         "Networks"
       ],
-      "bullets": [
-        "LA County screening: job accessibility, desert mapping, rail corridor ranking.",
-        "Census + LEHD + GTFS; Laplacian pseudoinverse and effective resistance.",
-        "Compare latent city geometry across physical characteristics.",
-        "See which axes a city is really defined by."
-      ],
-      "tech": [
-        "Geospatial",
-        "Statistics",
-        "Python",
-        "Graph theory"
+      "thumbnail": "https://raw.githubusercontent.com/kaarya583/transit-deserts/main/outputs/figures/01_accessibility_and_deserts.png",
+      "thumbnailAlt": "Los Angeles County transit job accessibility map alongside the bottom-tail transit desert mask",
+      "question": "Which parts of Los Angeles County are systematically left behind by 30-minute transit access to jobs, and which rail links address structural bottlenecks?",
+      "approach": "Combines Census, LEHD employment, and GTFS transit feeds for a cumulative-opportunity skim, then models the rail network via its graph Laplacian and effective resistance.",
+      "finding": "Across 2,498 tracts and 4.48M jobs, 30-minute accessibility is sharply skewed (mean 290.7k vs. median 186.3k jobs), flagging 23.1% of tracts as transit deserts.",
+      "tags": [
+        "Graph Laplacian",
+        "Effective Resistance",
+        "Spatial Accessibility",
+        "GTFS / LEHD"
       ],
       "links": {
         "repo": "https://github.com/kaarya583/transit-deserts",
         "demo": ""
       },
       "detail": {
-        "intro": [
-          "This project is a reproducible planning screen for Los Angeles County. It estimates tract-level job accessibility by a simplified transit skim, labels high-need tracts, and ranks candidate station-to-station segments using network structure and local activity."
+        "summary": "An exploratory spatial and network screening study of Los Angeles County that estimates tract-level transit access to employment and ranks candidate rail connections using endpoint activity and effective resistance.",
+        "meta": [
+          "Independent project",
+          "Completed",
+          "2,498 census tracts · 12,164 transit stops · 67-station rail graph"
         ],
         "sections": [
           {
-            "title": "Purpose",
-            "bullets": [
-              "Where is cumulative job accessibility by transit (\u226430 min) systematically low?",
-              "Which tracts sit in the lower tail of that distribution (\u201ctransit deserts\u201d) for this snapshot?",
-              "Which high-activity station pairs look promising under endpoint demand \u00d7 effective resistance on today\u2019s rail graph?"
-            ]
-          },
-          {
-            "title": "Data",
-            "bullets": [
-              "Geography: LA County census tracts; consistent map bbox across figures.",
-              "Employment: LEHD WAC jobs by tract; ACS for population and median income.",
-              "Transit: GTFS feeds full stop set for accessibility skims; rail-like routes for the network graph."
-            ]
-          },
-          {
-            "title": "Accessibility & transit deserts",
-            "bullets": [
-              "Nearest-stop skim: walk legs, in-vehicle great-circle time at an effective speed, fixed wait no mode choice or timetable routing.",
-              "Accessibility = sum of jobs reachable under a 30-minute OD time cap (cumulative opportunity).",
-              "Deserts: tracts at or below the 20th percentile of tract accessibility (relative to the modeled county)."
-            ],
+            "title": "Motivation and research question",
             "paragraphs": [
-              {
-                "segments": [
-                  {
-                    "text": "Notation: "
-                  },
-                  {
-                    "latex": "T_{od}",
-                    "display": false
-                  },
-                  {
-                    "text": " is total OD time; jobs enter the sum where "
-                  },
-                  {
-                    "latex": "T_{\\mathrm{total}} \\leq 30\\ \\mathrm{min}",
-                    "display": false
-                  },
-                  {
-                    "text": "."
-                  }
-                ]
-              },
-              "Figure 1 pairs the accessibility surface with the binary desert layer derived from that percentile rule."
-            ],
-            "figures": [
-              {
-                "src": "https://raw.githubusercontent.com/kaarya583/transit-deserts/main/outputs/figures/01_accessibility_and_deserts.png",
-                "alt": "Tract accessibility and transit desert maps",
-                "caption": "Figure 1   Countywide accessibility (left) and desert mask (bottom 20%). This is the \u201cneed\u201d view before corridor scoring."
-              }
+              "Public transit coverage is often evaluated by proximity to a stop, which hides a harder question: how much of the regional job market can a resident actually reach within a practical commute window? Two neighborhoods at the same distance from downtown can experience very different levels of connectivity depending on transfer structure and network topology.",
+              "This project asks two linked questions across Los Angeles County: where does cumulative 30-minute job accessibility fall into the lower tail (forming transit deserts), and which station pairs on today's rail network represent high-activity gaps where the current topology offers few redundant paths?"
             ]
           },
           {
-            "title": "Rail graph & effective resistance",
+            "title": "Approach and mathematical formulation",
             "bulletsFirst": false,
             "paragraphs": [
-              "Stops from rail-family GTFS routes define nodes; consecutive stops along trips are edges (meters). Transfer links connect nearby platforms. The largest connected component is retained.",
-              {
-                "segments": [
-                  {
-                    "text": "Conductance on edge "
-                  },
-                  {
-                    "latex": "(i,j)",
-                    "display": false
-                  },
-                  {
-                    "text": " uses distance "
-                  },
-                  {
-                    "latex": "d_{ij}",
-                    "display": false
-                  },
-                  {
-                    "text": " (m). Then "
-                  },
-                  {
-                    "latex": "L = D - A",
-                    "display": false
-                  },
-                  {
-                    "text": " and the pseudoinverse "
-                  },
-                  {
-                    "latex": "L^{+}",
-                    "display": false
-                  },
-                  {
-                    "text": " yield effective resistance between stations "
-                  },
-                  {
-                    "latex": "a,b",
-                    "display": false
-                  },
-                  {
-                    "text": ":"
-                  }
-                ]
-              }
+              "The accessibility layer combines LA County census tracts (2,498 tracts), LEHD Workplace Area Characteristics job counts (4.48M jobs), ACS demographic context, and GTFS stop schedules (12,164 stops). For each origin-destination pair, a simplified nearest-stop transit skim combines walk legs, effective in-vehicle speed over great-circle distance, and fixed wait time. Tract accessibility sums all jobs reachable within 30 minutes, and tracts at or below the lower-tail cutoff are flagged as transit deserts.",
+              "To analyze network bottlenecks beyond straight-line distance, stops on rail-family GTFS routes form an undirected graph (largest connected component: 67 nodes, 67 edges, density 0.030) with transfer links between nearby platforms. Each edge receives conductance inversely related to distance, yielding the graph Laplacian and its Moore-Penrose pseudoinverse."
             ],
             "equations": [
               {
-                "tex": "c_{ij} = \\frac{1}{d_{ij}+1}",
+                "tex": "c_{ij} = \\frac{1}{d_{ij} + 1}, \\qquad L = D - A",
                 "display": true
               },
               {
                 "tex": "R_{\\mathrm{eff}}(a,b) = L^{+}_{aa} + L^{+}_{bb} - 2L^{+}_{ab}",
                 "display": true
+              },
+              {
+                "tex": "w_s = \\sqrt{\\max(\\mathrm{pop}_s, 1)\\cdot\\max(\\mathrm{jobs}_s, 1)}, \\qquad \\mathrm{Impact}(a,b) = (w_a w_b)\\cdot R_{\\mathrm{eff}}(a,b)",
+                "display": true
               }
             ],
             "bullets": [
               {
                 "segments": [
-                  {
-                    "text": "Higher "
-                  },
-                  {
-                    "latex": "R_{\\mathrm{eff}}",
-                    "display": false
-                  },
-                  {
-                    "text": " marks pairs that are hard to connect with parallel paths on the current topology."
-                  }
+                  { "text": "Why effective resistance instead of Euclidean or shortest-path distance? Treating the network as a resistor graph causes " },
+                  { "latex": "R_{\\mathrm{eff}}(a,b)", "display": false },
+                  { "text": " to shrink when multiple parallel routes connect two stations and grow when travel depends on a single fragile corridor." }
                 ]
               },
               {
                 "segments": [
-                  {
-                    "text": "Diagnostic only: "
-                  },
-                  {
-                    "latex": "f^{\\top} L f",
-                    "display": false
-                  },
-                  {
-                    "text": " with tract accessibility near stations not used in the corridor rank."
-                  }
+                  { "text": "Station weights " },
+                  { "latex": "w_s", "display": false },
+                  { "text": " aggregate population and jobs within an 800 m catchment around each station as an activity proxy (not observed ridership)." }
+                ]
+              },
+              {
+                "segments": [
+                  { "text": "A Dirichlet-energy diagnostic " },
+                  { "latex": "f^{\\top} L f", "display": false },
+                  { "text": " measures how abruptly tract accessibility varies across adjacent rail stations, kept separate from corridor ranking." }
                 ]
               }
             ]
           },
           {
-            "title": "Corridors & impact score",
+            "title": "Results and key findings",
             "bullets": [
-              {
-                "segments": [
-                  {
-                    "text": "Station weight from population and jobs within "
-                  },
-                  {
-                    "latex": "800\\ \\mathrm{m}",
-                    "display": false
-                  },
-                  {
-                    "text": ": "
-                  },
-                  {
-                    "latex": "w_s = \\sqrt{\\max(\\mathrm{pop},1)\\cdot\\max(\\mathrm{jobs},1)}",
-                    "display": false
-                  },
-                  {
-                    "text": " (activity proxy, not ridership)."
-                  }
-                ]
-              },
-              {
-                "segments": [
-                  {
-                    "text": "Candidates: seeded random pairs among top-"
-                  },
-                  {
-                    "latex": "w_s",
-                    "display": false
-                  },
-                  {
-                    "text": " stations, with a maximum separation cap."
-                  }
-                ]
-              },
-              {
-                "segments": [
-                  {
-                    "text": "Impact score: "
-                  },
-                  {
-                    "latex": "(w_a\\, w_b)\\cdot R_{\\mathrm{eff}}(a,b)",
-                    "display": false
-                  },
-                  {
-                    "text": ". Corridor buffer stats are logged but not multiplied into the score."
-                  }
-                ]
-              }
-            ],
-            "paragraphs": [
-              "Figure 4 places high-scoring segments in geographic context. It is a screening map, not a proposed alignment."
+              "Job accessibility under the 30-minute skim is heavily right-skewed across the 2,498 modeled tracts: mean reach is 290,721 jobs while median reach is 186,305 jobs, with 23.1% of tracts falling into the transit-desert mask.",
+              "High-impact corridor candidates concentrate around major cross-corridor links where dense employment and residential catchments sit far apart topologically on the current sparse rail graph (67 nodes, 67 edges).",
+              "The highest-ranked candidate corridor spans 14.15 km with effective resistance near 16,859, reflecting substantial endpoint activity paired with limited parallel rail paths between those hubs.",
+              "Evaluating the planned D-Line extension (+7 nodes to 74 nodes / 74 edges) across 260 station pairs highlights measurable reach gains concentrated along the western corridor while leaving countywide median accessibility largely unchanged."
             ],
             "figures": [
               {
+                "src": "https://raw.githubusercontent.com/kaarya583/transit-deserts/main/outputs/figures/01_accessibility_and_deserts.png",
+                "alt": "Countywide 30-minute job accessibility and transit desert mask",
+                "caption": "Countywide 30-minute job accessibility (left) and the lower-tail transit desert mask (right) across 2,498 LA County tracts."
+              },
+              {
                 "src": "https://raw.githubusercontent.com/kaarya583/transit-deserts/main/outputs/figures/04_corridor_candidates_map.png",
-                "alt": "Top corridor candidates on map",
-                "caption": "Figure 4: Top segments by impact score in the study area. Compare by rank rather than raw magnitude."
+                "alt": "Top candidate rail corridors mapped across Los Angeles",
+                "caption": "Highest-ranked station-to-station corridor candidates by endpoint activity multiplied by effective resistance. Intended as an exploratory screening map, not a proposed alignment."
               }
-            ]
+            ],
+            "figuresLayout": "two-column"
           },
           {
-            "title": "Top corridor outputs",
+            "title": "Corridor rankings and D-Line comparison",
+            "paragraphs": [
+              "Because the impact score multiplies activity proxies by graph resistance, rank order is far more informative than raw score magnitude. Comparing the baseline network against the D-Line extension also illustrates how localized topology changes affect resistance and reach."
+            ],
             "figures": [
               {
                 "src": "https://raw.githubusercontent.com/kaarya583/transit-deserts/main/outputs/figures/07_corridor_results_table.png",
-                "alt": "Top corridors table",
-                "caption": "Top ranked corridors with endpoints, length, demand, R_eff, and impact score."
+                "alt": "Table of top ranked corridor candidates with endpoints, distance, demand, effective resistance, and impact score",
+                "caption": "Top-ranked candidate corridors with Euclidean span, activity proxy, effective resistance, and screening impact score."
+              },
+              {
+                "src": "https://raw.githubusercontent.com/kaarya583/transit-deserts/main/outputs/figures/08_dline_extension_network_impact.png",
+                "alt": "Network impact visualization of the D-Line extension",
+                "caption": "Network-level comparison before and after adding the 7-station D-Line extension to the rail graph."
               }
             ],
-            "figureSize": "large"
+            "figuresLayout": "two-column"
+          },
+          {
+            "title": "Limitations and assumptions",
+            "bullets": [
+              "Simplified transit skim: travel times rely on nearest-stop walk legs, effective in-vehicle speed over great-circle distance, and fixed wait assumptions rather than full timetable routing, congestion, or transfer penalties.",
+              "Relative desert definition: the bottom-tail threshold defines transit deserts relative to the county's own modeled distribution rather than an absolute equity standard, and depends on the 30-minute cutoff.",
+              "Exploratory screening only: corridor rankings combine an activity proxy with undirected rail topology; they do not model ridership elasticity, bus feeder interactions, right-of-way feasibility, or construction cost."
+            ]
+          },
+          {
+            "title": "Further questions",
+            "bullets": [
+              "How much do corridor rankings shift when full GTFS timetable routing (r5py / OpenTripPlanner) replaces the simplified skim?",
+              "How does integrating high-frequency BRT and rapid bus corridors into the conductance graph change effective resistance bottlenecks?"
+            ]
           }
-        ]
-      }
-    },
-    {
-      "slug": "courseplanner-ai",
-      "title": "BruinPlanner",
-      "topics": [
-        "LLMs & NLP"
-      ],
-      "bullets": [
-        "UCLA course assistant built with retrieval-augmented generation: catalog text in, ranked courses and GE ideas out.",
-        "Streamlit UI shows match scores, readable answers, and a chat that remembers the thread for one session.",
-        "DataRes team project (Winter quarter) with Derek Shi, Yulia Anashkina, Rosie Chen, and me."
-      ],
-      "tech": [
-        "Python",
-        "Streamlit",
-        "LangChain",
-        "Pinecone",
-        "OpenAI API",
-        "UCLA Developer API"
-      ],
-      "links": {
-        "repo": "",
-        "demo": ""
-      },
-      "detail": {
-        "intro": [
-          "BruinPlanner helps students explore UCLA courses without clicking through the whole catalog. You describe your major and what you enjoy, and the app pulls real course descriptions that are semantically close to your words, then an LLM turns those chunks into a short, structured answer.",
-          "BruinPlanner uses a straightforward RAG pipeline: embeddings plus a vector index to retrieve relevant catalog content, LangChain to organize prompts and flow, and Streamlit for a clean interactive interface."
         ],
-        "sections": [
-          {
-            "title": "What it does",
-            "bullets": [
-              "Input: your major (for degree context) and a free-text line about interests, such as coding, economics, or neural networks.",
-              "Output: course and GE suggestions that line up with both the wording you used and the requirements framing we encode from UCLA data."
-            ]
-          },
-          {
-            "title": "Retrieval augmented generation in one minute",
-            "bullets": [
-              "Retrieval: turn the catalog into searchable chunks, embed your question, and fetch the pieces whose vectors sit closest to yours.",
-              "Augmentation: hand those chunks to the model as context so it cannot invent sections that do not exist in the retrieved text.",
-              "Generation: the model writes the final reply (bullets, short explanations) using only that grounded material, plus light formatting rules we add in the prompt."
-            ]
-          },
-          {
-            "title": "Match scores",
-            "bullets": [
-              "Each course description and your interest string are embedded into the same vector space using a trained embedding model.",
-              "We rank candidates with cosine similarity. Higher similarity shows up in the UI as a higher match percentage.",
-              "Pinecone holds the vectors so lookups stay fast as the catalog grows."
-            ]
-          },
-          {
-            "title": "Reasoning style prompts",
-            "bullets": [
-              "Chain-of-thought style prompting asks the model to spell out a few internal steps before the user-facing answer (ex: parse interests, list retrieved titles, then recommend).",
-              "The visible answer stays short; the intermediate steps mainly improve consistency and reduce shallow replies."
-            ]
-          },
-          {
-            "title": "Chat memory",
-            "bullets": [
-              "The chatbot stores prior user and assistant messages in Streamlit session state.",
-              "Each new question can call the API with that history so follow-ups like \"add a quantitative GE\" build on what you already asked."
-            ]
-          },
-          {
-            "title": "Sample outputs",
-            "bullets": [],
-            "examples": [
-              {
-                "title": "Interest: coding and machine learning",
-                "text": "User: I like coding and machine learning.\n\nAssistant (sketch):\n1) Parse interests: programming + ML.\n2) Retrieve closest catalog chunks (CS intro, ML, stats).\n3) Respect major filters if the user provided them.\n4) Rank by embedding similarity and trim to top matches.\n\nTop matches:\n\u2022 CS M51A: Introduction to Machine Learning (match 94%)\n\u2022 CS 32: Introduction to Data Structures (match 89%)\n\u2022 STATS 100A: Introduction to Probability (match 84%)\n\nConsider pairing ML with linear algebra if you have not completed that sequence yet."
-              },
-              {
-                "title": "Interest: economics",
-                "text": "User: I'm interested in economics!\n\nAssistant:\n\u2022 ECON 1: Principles of Microeconomics (match 91%)\n\u2022 ECON 2: Principles of Macroeconomics (match 88%)\n\u2022 MGMT 1A: Principles of Accounting (match 76%)\n\nThese sit on a typical economics-heavy path. Ask for GE ideas if you want breadth outside the department."
-              },
-              {
-                "title": "Follow-up in the same chat",
-                "text": "User: What about a GE that still feels quantitative?\n\nAssistant:\nI will search the retrieved GE-friendly entries that emphasize numbers or formal reasoning.\n\n\u2022 STATS 12: Statistics for Life Sciences (quantitative GE)\n\u2022 PHILOS 31: Logic, First Course (formal reasoning)\n\nChoose based on whether you prefer data-style work or logic puzzles."
-              }
-            ]
-          }
+        "resources": [
+          { "label": "GitHub repository (code, methods, tables, figures)", "url": "https://github.com/kaarya583/transit-deserts" }
         ]
       }
     },
     {
       "slug": "vertical-los-angeles",
       "title": "Vertical Los Angeles",
+      "featured": true,
+      "kind": "Independent project",
+      "status": "Completed",
       "topics": [
         "Geospatial",
         "Statistics"
       ],
-      "bullets": [
-        "Footprints and kriging: a height field over the city, with a simple read on how uncertain each place is.",
-        "Regression-kriging with context layers plus LEHD jobs on the same grid.",
-        "Descriptive geostatistics plus labor-market indices, not a structural urban model or causal identification stack."
-      ],
-      "tech": [
-        "Geospatial",
+      "thumbnail": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/kriging_surface.png",
+      "thumbnailAlt": "Universal kriging predicted building height surface and prediction variance across Los Angeles",
+      "question": "How can discrete building footprints be modeled as a continuous height field with explicit uncertainty, and how does modeled skyline potential align with employment trends?",
+      "approach": "Fits empirical variograms and universal kriging on metric coordinates, extends to regression-kriging with zoning, transit, and Census covariates, and overlays 2010–2023 LEHD job trends.",
+      "finding": "Regression-kriging lowers height RMSE from 9.88 m (baseline kriging) to 8.20 m (trend R² = 0.267); distance regularization shifts top candidate zones from Downtown LA and Westwood toward secondary centers like Long Beach and Burbank/Glendale.",
+      "tags": [
         "Geostatistics",
-        "Python",
-        "GSTools",
-        "LEHD"
+        "Regression-Kriging",
+        "Variograms",
+        "Spatiotemporal Scoring"
       ],
       "links": {
         "repo": "https://github.com/kaarya583/verticalLA",
         "demo": ""
       },
       "detail": {
-        "intro": [
-          "Vertical LA explores where Los Angeles might grow taller, using building footprints and layers like zoning, transit, and jobs. It is a descriptive, map-first story: geostatistics, a simple machine-learning trend, and a bit of urban intuition. It is not a land-use simulator or a causal claim about what drives development.",
-          "The repo is written for people who want to see how the pieces fit: data, models, and readable maps you can argue with."
+        "summary": "A descriptive geostatistical study treating Los Angeles building heights as a continuous spatial field with explicit variance, combined with covariate-driven regression-kriging and an exploratory LEHD employment overlay.",
+        "meta": [
+          "Independent project",
+          "Completed",
+          "1.14M building footprints · 27,674 grid cells · 2010–2023 LEHD panel"
         ],
         "sections": [
           {
-            "title": "Purpose",
-            "bullets": [
-              {
-                "segments": [
-                  {
-                    "text": "Estimate a smooth predicted height field "
-                  },
-                  {
-                    "latex": "\\hat{h}(x,y)",
-                    "display": false
-                  },
-                  {
-                    "text": " with geostatistical uncertainty, not only scattered footprints."
-                  }
-                ]
-              },
-              "Quantify spatial dependence (variogram), predict on a grid (kriging), and validate with cross-validation RMSE.",
-              {
-                "segments": [
-                  {
-                    "text": "Turn predictions plus variance into interpretable indices: expected skyline zones, cluster potential in "
-                  },
-                  {
-                    "latex": "[0,1]",
-                    "display": false
-                  },
-                  {
-                    "text": ", and (in the advanced path) tension between modeled potential and existing tall-building density."
-                  }
-                ]
-              }
+            "title": "Motivation and research question",
+            "paragraphs": [
+              "Urban skylines are usually shown as scattered building footprints or parcel-level maps, which makes it hard to separate genuine vertical clustering from isolated towers or sparse sampling. Treating building height as a latent continuous surface over projected metric coordinates (EPSG:32611, UTM 11N) allows us to quantify how far height correlation persists and where predictions remain uncertain.",
+              "The project explores two questions: how well do spatial dependence and urban covariates (zoning, transit access, Census demographics) explain LA's vertical form, and where does high modeled height potential overlap with sustained local employment growth when established cores are down-weighted?"
             ]
           },
           {
-            "title": "Data & execution",
-            "bullets": [
-              "Building footprints supply height at each location; the analysis uses one consistent map projection for LA so distances and neighborhoods read the way they do on the ground.",
-              "Zoning says what is allowed where; optional rail transit and optional Census context add texture about regulation and surroundings.",
-              "Census Bureau workplace job counts (LEHD) are placed on the same grid as the height model so later maps can combine built form and employment.",
-              "Raw inputs are large and stay local; the GitHub repo ships code and a handful of example figures so the project stays easy to browse."
-            ]
-          },
-          {
-            "title": "How similar are nearby heights?",
-            "bullets": [
-              "Nearby buildings usually have more similar heights than far-apart ones; the first chart checks that pattern and fits a smooth curve through it.",
-              "That curve is the starting point for filling in between measurements: it tells you roughly how far spatial patterns tend to reach.",
-              "When the fit is reasonable, the model can interpolate without inventing wild long-range jumps."
-            ],
-            "figures": [
-              {
-                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/variogram_fit.png",
-                "alt": "How height similarity changes with distance",
-                "caption": "Height difference versus distance, with fitted curves. The shape is an intuitive read on how far one building\u2019s context typically \u201creaches.\u201d"
-              }
-            ]
-          },
-          {
-            "title": "Trend + spatial adjustment",
+            "title": "Approach and mathematical formulation",
             "bulletsFirst": false,
             "paragraphs": [
-              "First, a flexible model predicts typical height from context: zoning, distance to transit, where you are on the map, and similar inputs. That is the \u201cwhat you would expect from rules and geography\u201d layer.",
-              "A second step adds a local correction so the map respects how height actually clusters in space: expected height from context plus a neighborhood adjustment.",
-              "The combined prediction is:"
+              "The baseline pipeline estimates an empirical semivariogram (using GSTools) across building centroids to measure how height dissimilarity grows with lag distance, fits candidate models (Exponential, Spherical, Matérn), and applies universal kriging with stratified conditioning that oversamples tall structures. That yields both a predicted height surface and a kriging variance map.",
+              "The advanced pipeline moves to regression-kriging across 27,674 dense grid cells (~350 m spacing). A HistGradientBoostingRegressor learns the mean height trend from 26 LA County zoning categories, distances and counts to 448 GTFS rail stops, 2,346 ACS Census tracts, and planar coordinates. Ordinary kriging then models the spatially correlated residuals."
             ],
             "equations": [
               {
-                "tex": "\\hat{h}_{\\mathrm{RK}} = \\hat{h}_{\\mathrm{trend}} + \\hat{r}_{\\mathrm{krige}}",
+                "tex": "\\hat{h}_{\\mathrm{RK}}(s) = \\hat{h}_{\\mathrm{trend}}(s) + \\hat{r}_{\\mathrm{krige}}(s)",
+                "display": true
+              },
+              {
+                "tex": "\\mathrm{cp}(s) = \\frac{\\hat{h}_{\\mathrm{RK}}(s)}{\\hat{h}_{\\mathrm{RK}}(s) + \\sigma(s)}, \\qquad m(d) = 1 - \\exp\\!\\left(-\\frac{d^2}{2\\ell^2}\\right)",
                 "display": true
               }
             ],
             "bullets": [
-              "Cluster potential is a simple ratio: predicted height divided by predicted height plus uncertainty, so places the model is unsure about are not treated as strong hot spots.",
-              "A \u201cnew cluster\u201d style score compares that potential to how many tall buildings already sit nearby. The idea is to highlight places where the model sees room for growth, not just where towers already stack up."
+              {
+                "segments": [
+                  { "text": "Cluster potential " },
+                  { "latex": "\\mathrm{cp}(s) \\in [0,1]", "display": false },
+                  { "text": " penalizes uncertain peaks by dividing predicted height by height plus residual standard deviation " },
+                  { "latex": "\\sigma(s)", "display": false },
+                  { "text": ", so sparse boundary regions do not masquerade as strong cores." }
+                ]
+              },
+              "A separate new-cluster proxy multiplies cluster potential by (1 - normalized local tall-building density within 1 km) to highlight areas where modeled potential exceeds existing tower stock.",
+              "For the spatiotemporal overlay, 14 years of LEHD Workplace Area Characteristics job counts (2010–2023) are binned onto the same grid, fit with per-cell OLS trends in log(1 + jobs), extrapolated linearly to 2028, and normalized into a 60% growth / 40% level index.",
+              "Distance regularization multiplies the joint score by m(d), where d is distance to the nearest high-potential seed cell (139 seeds at the 99.5th percentile, cp >= 0.949, decay scale l = 8,000 m). This suppresses already-dominant cores so secondary submarkets become visible."
             ]
           },
           {
-            "title": "Jobs, demand, and where work is growing",
+            "title": "Results, validation, and spatial patterns",
             "bullets": [
-              "Workplace job counts from Census (LEHD) move across the map as hiring shifts; you can read where employment is clustered and how those clusters drift over time.",
-              "Jobs are a rough proxy for labor demand. Where demand is strong, there is often more pressure for office and residential space, and that pressure is part of the story people tell about cities building upward. It is not the only driver, but it is a useful lens next to zoning and the height model.",
-              "The map below shows how each cell\u2019s job count has trended across the LEHD years (on a log scale). Warmer colors usually mean local employment has been growing; cooler colors mean decline or flatness."
+              "Baseline universal kriging finds a spatial correlation length of 2,028.8 m, achieves a K-fold cross-validation RMSE of 9.88 m, and identifies 18 local skyline centers (peak modeled heights up to ~75 m).",
+              "Adding urban covariates in regression-kriging reduces trend RMSE to 8.20 m (R² = 0.2666 across 1,136,832 points) and shortens the residual correlation length to 1,717.5 m, showing that zoning, transit, and demographics absorb part of the broad spatial structure while leaving meaningful local clustering in the residuals.",
+              "Top permutation-importance drivers of the trend model are spatial position, ACS housing units and population, GTFS stop density within 1 km, median income, and residential/commercial zoning (R1, C2).",
+              "In the spatiotemporal overlay, the unregularized top-400 grid cells concentrate in established cores: Downtown LA (80), Westwood (64), Culver City (52), Hollywood (36), and Miracle Mile (35). Applying distance regularization shifts top-400 emphasis sharply toward secondary markets: Long Beach (306), Burbank/Glendale (61), and Pasadena (17)."
             ],
             "figures": [
               {
-                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/spatiotemporal_log_jobs_trend_slope_km.png",
-                "alt": "How job counts trend over time by cell",
-                "caption": "Per-cell trend in log job counts over time. A simple way to see where the labor market has been heating up or cooling off on the grid."
-              }
-            ]
-          },
-          {
-            "title": "Spatial predictions on the grid",
-            "bullets": [
-              "Each map cell carries one combined score. It folds together the skyline-style potential from the height model (prediction and uncertainty from earlier steps) with a single auxiliary outlook variable on the same grid, after normalization so the surface is easy to compare across the city.",
-              "The left panel is the raw combined score: where the model says both built-form potential and the outlook line up most strongly.",
-              "The right panel uses regularization. The strongest modeled peaks are treated as established centers, and a smooth penalty shrinks the score for cells that sit right next to those centers. The penalty eases with distance, so places farther from those peaks can still rank highly. That helps secondary or emerging areas show up instead of painting the same core over and over."
-            ],
-            "figures": [
-              {
-                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/spatiotemporal_future_cluster_score_km.png",
-                "alt": "Combined score map (unregularized)",
-                "caption": "Unregularized combined score per cell (illustrative, not causal)."
+                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/variogram_fit.png",
+                "alt": "Empirical semivariogram and fitted theoretical curves for Los Angeles building heights",
+                "caption": "Empirical semivariogram and fitted theoretical models showing how building-height variance rises and levels off with distance."
               },
               {
-                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/spatiotemporal_future_cluster_score_regularized_km.png",
-                "alt": "Combined score map (regularized)",
-                "caption": "Same score after the distance-based penalty near dominant peaks: emphasis on cells that still look strong farther out."
+                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/kriging_surface.png",
+                "alt": "Universal kriging predicted height surface and kriging variance",
+                "caption": "Predicted height surface (left) alongside kriging variance (right). Reading signal and uncertainty together prevents over-interpreting data-sparse edges."
               }
             ],
             "figuresLayout": "two-column"
           },
           {
-            "title": "Reading the outputs",
+            "title": "Employment trends and regularized spatial scores",
+            "paragraphs": [
+              "Comparing the unregularized and distance-regularized score maps makes the role of the spatial penalty concrete: without regularization, established high-rise cores dominate both built-form potential and job mass; with smooth distance decay around sparse seed cells, secondary nodes with strong job momentum stand out."
+            ],
+            "figures": [
+              {
+                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/spatiotemporal_log_jobs_trend_slope_km.png",
+                "alt": "Per-cell OLS trend slope in log LEHD workplace jobs from 2010 to 2023",
+                "caption": "Per-cell linear trend slope in ln(1 + jobs) across the 2010–2023 LEHD panel on the regression-kriging grid."
+              },
+              {
+                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/spatiotemporal_future_cluster_score_km.png",
+                "alt": "Unregularized joint score combining cluster potential and LEHD jobs index",
+                "caption": "Unregularized joint score (cluster potential multiplied by the normalized LEHD jobs index), concentrated around established cores."
+              },
+              {
+                "src": "https://raw.githubusercontent.com/kaarya583/verticalLA/main/output/spatiotemporal_future_cluster_score_regularized_km.png",
+                "alt": "Distance-regularized joint score emphasizing secondary submarkets",
+                "caption": "Distance-regularized score after down-weighting proximity to the 139 highest-potential seed cells (decay scale 8 km)."
+              }
+            ],
+            "figuresLayout": "two-column"
+          },
+          {
+            "title": "Limitations and assumptions",
             "bullets": [
-              "Exact fit metrics and rank lists depend on your footprint extract and LEHD years, so treat numbers as tied to a given run.",
-              "Compare the two prediction maps side by side: the left is the direct combined score; the right applies the regularization penalty near the strongest peaks.",
-              "Named place labels are nearest-neighbor anchors to sample points, not official boundaries. Check coordinates if you quote a location."
+              "Descriptive estimation, not urban forecasting: spatial height estimation captures current built-form correlation and covariate association, not a structural land-rent model, zoning reform simulator, or causal forecast of future construction.",
+              "Simple labor extrapolation: per-cell OLS trends in log(1 + jobs) provide a fast illustrative signal but omit macroeconomic shocks, industry mix, and forecast uncertainty.",
+              "Sensitivity to index choices: the 60/40 growth-vs-level weighting, seed percentile cap, and 8 km Gaussian decay are explicit heuristic choices; named place labels are nearest-neighbor anchors within 2.5 km rather than municipal boundaries.",
+              "Isotropic default variogram and conditioning subsampling: large building counts require stratified conditioning caps for tractable kriging runtime."
+            ]
+          },
+          {
+            "title": "Further questions",
+            "bullets": [
+              "How much does backtesting LEHD forecasts (fitting 2010–2019 to evaluate 2020–2023) expose cells where linear log trends fail?",
+              "Would directional variograms or spatially varying trend models better capture LA's east-west Wilshire corridor anisotropy?"
             ]
           }
+        ],
+        "resources": [
+          { "label": "GitHub repository (code, methodology docs, figures)", "url": "https://github.com/kaarya583/verticalLA" }
         ]
       }
     },
     {
       "slug": "traffic-collision-geostatistics",
       "title": "Traffic Collision Geostatistics",
+      "featured": true,
+      "kind": "Coursework project (UCLA Applied Geostatistics)",
+      "status": "Completed",
       "topics": [
         "Geospatial",
         "Statistics"
       ],
-      "bullets": [
-        "Spatial dependence study of traffic collisions treating geographic correlation as predictive information rather than noise.",
-        "Combines Moran\u2019s I, Mantel tests, directional variograms, covariance modeling, and kriging prediction surfaces."
-      ],
-      "tech": [
-        "Geostatistics",
-        "Spatial Statistics",
-        "Kriging",
-        "Python"
+      "thumbnail": "./images/traffic/crash_density_contour.png",
+      "thumbnailAlt": "High-resolution ordinary kriging contour raster map of Los Angeles traffic crash density",
+      "question": "How strongly do Los Angeles traffic collisions cluster across space, and how much do spatial covariance models and cyclic covariates improve risk interpolation over inverse distance weighting?",
+      "approach": "Aggregates 532,630 LA crashes onto 487 grid lattices (~1.5 km), tests global and local autocorrelation (Moran's I, Geary's C), fits variogram models, and compares IDW, ordinary, universal, and ordinary co-kriging.",
+      "finding": "Strong positive spatial dependence (Moran's I = 0.713, Geary's C = 0.287, range ~22 km); exponential WLS ordinary co-kriging with victim age and cyclic time-of-day achieves the lowest cross-validation PRESS (329.96).",
+      "tags": [
+        "Moran's I & Geary's C",
+        "Variogram Fitting",
+        "Co-Kriging",
+        "Cross-Validation"
       ],
       "links": {
         "repo": "",
         "demo": ""
       },
       "detail": {
-        "intro": [
-          "Introductory statistics usually treats observations as independent, but urban traffic collisions cluster along corridors, intersections, and land-use patterns. This project models that spatial dependence directly so nearby observations inform predictions at unobserved locations."
+        "summary": "A geostatistical analysis of over half a million Los Angeles traffic collisions (2010 onward) that tests spatial autocorrelation, estimates classical and robust variograms, and benchmarks IDW against ordinary, universal, and co-kriging via cross-validation.",
+        "meta": [
+          "Coursework project (UCLA Applied Geostatistics, March 2026)",
+          "Completed",
+          "532,630 cleaned collisions · 487 ~1.5 km grid lattices"
         ],
         "sections": [
           {
-            "title": "Spatial dependence and testing",
-            "bullets": [
-              "Tested spatial autocorrelation with Moran\u2019s I and compared it against a Mantel test, interpreting the contrast through their different hypotheses and distance constructions.",
-              "Checked both scale and direction of correlation using directional variograms rather than assuming uniform dependence in every direction."
+            "title": "Motivation and research question",
+            "paragraphs": [
+              "In a car-dependent city like Los Angeles, traffic collisions are not scattered randomly; they reflect road-network geometry, intersections, commercial corridors, and commuter density. Treating crashes as independent observations ignores the spatial structure that makes risk mapping possible.",
+              "This study investigates how far spatial correlation persists across Los Angeles crash counts, how different autocorrelation tests and variogram estimators behave under heavy right skew, and whether modeling spatial covariance and auxiliary covariates (victim age and time of day) improves out-of-sample prediction."
             ]
           },
           {
-            "title": "Covariance models and kriging",
+            "title": "Data, lattice aggregation, and spatial dependence tests",
             "bullets": [
-              "Fit parametric covariance models to capture how collision intensity varies with distance.",
-              "Used kriging to generate continuous prediction surfaces alongside uncertainty estimates across the study area."
+              "Starting from 621,677 LA City Open Data Portal collision records (since 2010), filtering missing coordinates and extreme outliers yielded 532,630 observations across latitude, longitude, victim age, time occurred, and date reported.",
+              "Because repeated crashes at identical intersections violate kriging's unique-location requirement, observations were aggregated into 487 spatial grid cells (0.016° spacing, approximately 1.5 km) whose centroids served as unique geostatistical support points. Crash counts were log-transformed to stabilize variance across extreme central-LA hotspots.",
+              "Global autocorrelation (Moran's I) and local dissimilarity (Geary's C) were tested against the null hypothesis of spatial randomness. Because Moran's I weighs cross-products around the global mean while Geary's C weighs squared differences between immediate neighbors, comparing both checks whether clustering holds both citywide and locally.",
+              "Moran's I = 0.7126 (expected -0.0021 for N = 487, p < 2.2e-16) and Geary's C = 0.2871 (expected 1.0, p < 2.2e-16) both confirm strong positive spatial autocorrelation."
+            ],
+            "figures": [
+              {
+                "src": "./images/traffic/h_scatterplots.png",
+                "alt": "Lagged h-scatterplots of log crash counts showing correlation decay with distance",
+                "caption": "Lagged h-scatterplots of log crash counts: pair correlation decays cleanly from r = 0.653 (0–2.5 km) to r = 0.427 (2.5–5 km), r = 0.263 (5–7.5 km), and r = 0.138 (7.5–10 km)."
+              }
+            ]
+          },
+          {
+            "title": "Variogram estimation and kriging formulation",
+            "bulletsFirst": false,
+            "paragraphs": [
+              "Both the classical Matheron semivariogram and the outlier-resistant Cressie-Hawkins robust estimator show a positive nugget (~0.5), sill (~2.3), and correlation range near 22,000 m (22 km). Spherical, Gaussian, and Exponential models were compared under OLS, WLS, and GLS fitting (excluding MML due to Gaussian assumptions and outlier sensitivity); Exponential fitted via Weighted Least Squares (WLS) performed best in cross-validation.",
+              "For co-kriging, 24-hour crash timestamps were mapped onto the unit circle so late-night (23:59) and early-morning (00:01) crashes remain adjacent rather than maximally separated. Predictions on the log scale were converted back to raw crash counts using the unbiased log-normal back-transformation incorporating ordinary kriging variance."
+            ],
+            "equations": [
+              {
+                "tex": "\\theta = \\frac{\\mathrm{Minutes\\ Passed}}{1440} \\cdot 2\\pi \\;\\longrightarrow\\; (\\sin\\theta,\\, \\cos\\theta)",
+                "display": true
+              },
+              {
+                "tex": "\\hat{Z}(s_0) = \\exp\\!\\left(\\hat{Y}(s_0) + \\frac{\\sigma_{\\mathrm{OK}}^2(s_0)}{2} - \\lambda\\right)",
+                "display": true
+              }
+            ],
+            "figures": [
+              {
+                "src": "./images/traffic/variogram_classical_vs_robust.png",
+                "alt": "Classical versus Cressie-Hawkins robust empirical semivariogram of log crash counts",
+                "caption": "Classical vs. Cressie-Hawkins robust empirical semivariograms on log crash counts, stabilizing near a sill of ~2.3 around 22 km."
+              }
+            ]
+          },
+          {
+            "title": "Results and methodological comparison",
+            "bullets": [
+              "Cross-validation Prediction Error Sum of Squares (PRESS) across the three kriging formulations (using the WLS Exponential variogram): Ordinary Co-Kriging = 329.9616 (best), Universal Kriging = 335.4361, and Ordinary Kriging = 349.4184.",
+              "Incorporating victim age and cyclically encoded time of day via Ordinary Co-Kriging reduced PRESS by ~5.6% relative to Ordinary Kriging.",
+              "Universal Kriging performs slightly better than Ordinary Kriging on PRESS, though visual inspection suggests crash intensity radiates outward from central urban hotspots rather than following a single planar Cartesian gradient.",
+              "Unlike Inverse Distance Weighting (IDW), which assigns weights purely from distance, kriging leverages the fitted spatial covariance structure and produces a smooth contour raster resolving central Los Angeles high-risk corridors."
+            ],
+            "figures": [
+              {
+                "src": "./images/traffic/ordinary_cokriging.png",
+                "alt": "Ordinary cokriging predicted crash counts across Los Angeles grid cells",
+                "caption": "Ordinary co-kriging predicted crash counts incorporating victim age and cyclically transformed time of day with log-normal variance back-transformation."
+              },
+              {
+                "src": "./images/traffic/crash_density_contour.png",
+                "alt": "Continuous contour raster map of Los Angeles core crash density",
+                "caption": "High-resolution ordinary kriging contour surface highlighting core crash-density hotspots across central Los Angeles and the San Fernando Valley."
+              }
+            ],
+            "figuresLayout": "two-column"
+          },
+          {
+            "title": "Limitations and assumptions",
+            "bullets": [
+              "Grid-resolution dependence (MAUP): aggregating raw points into 1.5 km cells removes duplicate-location singularities but smooths intersection-level spikes; results depend on the chosen lattice scale.",
+              "Radial vs. planar trend: Cartesian linear drift in Universal Kriging is a rough match for multi-centric urban hotspots; polar or road-network distance representations would better reflect urban geometry.",
+              "No exposure normalization: raw crash counts reflect traffic volume as well as road hazard, since vehicle miles traveled (VMT) per cell were not included."
+            ]
+          },
+          {
+            "title": "Further questions",
+            "bullets": [
+              "How do hotspot rankings change when crashes are normalized by road length or estimated traffic volume (VMT)?",
+              "Does network-constrained kernel density or graph-based kriging along street segments outperform Euclidean variograms?"
             ]
           }
-        ]
+        ],
+        "_todos": [
+          "TODO: If a separate Mantel test script/output, kriging variance surface, or R report/code repo exists, add those figures and link them in resources."
+        ],
+        "resources": []
       }
     },
     {
       "slug": "gpu-supply-chain-network",
       "title": "GPU Supply Chain Network",
+      "featured": true,
+      "kind": "Collaborative / coursework project",
+      "status": "In progress",
       "topics": [
         "Networks",
         "Statistics"
       ],
-      "bullets": [
-        "Models an interconnected GPU hardware supply chain as a directed network to analyze bottlenecks and resilience.",
-        "Combines shortest lead-time routing, simulated node disruptions, and graph-based propagation analysis."
-      ],
-      "tech": [
-        "Network Science",
-        "Graph Theory",
-        "Simulation",
-        "Python"
+      "thumbnail": "./images/gpu/transport_network.png",
+      "thumbnailAlt": "Global candidate physical facilities and modeled multimodal transport connections for GPU manufacturing",
+      "question": "How is a modern GPU supply chain structured across bills of materials, semiconductor processes, and physical transport hubs, and where do topological bottlenecks arise?",
+      "approach": "Unifies a 609-part representative RTX 5080-class BOM with Georgetown CSET ETO semiconductor data and models a 48-node, 72-edge multimodal facility and hub transport graph with explicit evidence tiers.",
+      "finding": "The physical transport network forms 1 weakly connected component (diameter 8, effective diameter 4.0) with 0 triangles and largest SCC = 1, reflecting a sparse, acyclic supply flow vulnerable to single-hub bottlenecks.",
+      "tags": [
+        "Network Topology",
+        "Supply Chain Graphs",
+        "Data Integration",
+        "Evidence Modeling"
       ],
       "links": {
-        "repo": "",
+        "repo": "https://github.com/tianliu11/gpu-supply-chain-database",
         "demo": ""
       },
       "detail": {
-        "intro": [
-          "Hardware supply chains behave like coupled systems where a single bottleneck can delay downstream assembly across regions. This project represents the GPU supply chain as a graph to study how topology, lead times, and local disruptions shape system-wide behavior."
+        "summary": "A structured network database and topology study joining a representative RTX 5080-class graphics-card bill of materials to Georgetown CSET ETO semiconductor supply-chain records and modeled global multimodal transport routes.",
+        "meta": [
+          "Collaborative / coursework project",
+          "Database & topology complete · disruption modeling ongoing",
+          "126 ETO nodes · 67 focus nodes · 48 physical transport nodes · 72 directed edges"
         ],
         "sections": [
           {
-            "title": "Network formulation and routing",
-            "bullets": [
-              "Represented suppliers, fabrication steps, and logistics links as nodes and weighted edges parameterized by lead time.",
-              "Computed shortest lead-time paths to identify critical pathways and structural dependencies."
+            "title": "Motivation and research question",
+            "paragraphs": [
+              "Modern GPUs sit at the end of a deeply layered international network spanning raw specialty chemicals, silicon wafers, lithography photomasks, fabrication, assembly/packaging/testing (ATP), and multimodal freight. Because firms rarely publish exact factory-to-product allocations, supply-chain analyses often blur verified facts with speculation.",
+              "This project builds a reproducible, evidence-tagged network representation of an RTX 5080-class graphics card to answer two questions: how do upstream material dependencies map onto physical facility and logistics topology, and what structural properties govern bottleneck exposure?"
             ]
           },
           {
-            "title": "Disruptions and resilience",
+            "title": "Graph architecture and evidence discipline",
             "bullets": [
-              "Simulated localized disruptions to observe how delays propagate across connected components.",
-              "Explored graph-based prediction and centrality measures to pinpoint which nodes carry the highest systemic risk."
+              "Logical dependency graph: joins 36 grouped BOMWiki component categories (609 rolled-up physical parts) with 126 Georgetown CSET ETO nodes, 245 logical edges, 320 corporate providers, and 1,306 provider-component links.",
+              "Logic-die focus hierarchy: isolates 67 nodes and 71 edges tracing the finished logic die through ATP (electronic gases, packaging materials, fabricated bare die) back to 9 fabrication material categories (CMP, electronic gases, silicon wafers, wet chemicals, photoresists, photomasks, deposition, and process-specific materials).",
+              "Physical transport graph: models 48 nodes (28 candidate manufacturing/process facilities + 20 major airports and ports) connected by 72 directed modeled transport edges (56 road, 10 air, 6 sea).",
+              "Explicit separation of facts from assumptions: every record carries an evidence tier distinguishing confirmed company capabilities, candidate facilities without disclosed customer allocation, modeled geographic route options, and three-point manufacturing cycle-time assumptions (min / most-likely / max)."
+            ],
+            "figures": [
+              {
+                "src": "./images/gpu/dependency_graph_overview.png",
+                "alt": "Directed hierarchy of materials and processes feeding the GPU logic die",
+                "caption": "Project-focus dependency hierarchy (67 nodes, 71 edges) tracing upstream fabrication chemicals, wafers, and packaging materials into the finished GPU logic die."
+              }
+            ]
+          },
+          {
+            "title": "Topological findings",
+            "bullets": [
+              "Global connectivity with zero local redundancy: all 48 physical nodes and 72 directed edges sit inside 1 weakly connected component (100% coverage), yet the undirected clustering coefficient is 0.000 with 0 closed triangles.",
+              "Directed acyclicity: there are 48 strongly connected components (largest SCC = 1 node, 0 edges), confirming that the graph captures strictly directional forward supply flows rather than reversible loops.",
+              "Compact global reach through sparse hubs: directed edge density is only 0.0319 (average total degree 3.0), while the undirected diameter is 8 edges and the 90th-percentile effective diameter is 4.0 edges, indicating that long-distance air and sea links between East Asia, Europe, and North America compress path length through a small set of critical transfer hubs.",
+              "Geographic concentration: physical fabrication and packaging candidates cluster tightly in East Asia (Taiwan, Japan, South Korea, China) connected to North American and European hubs through a small number of trans-Pacific and Eurasian air/sea corridors."
+            ],
+            "figures": [
+              {
+                "src": "./images/gpu/transport_network.png",
+                "alt": "World map of candidate physical semiconductor facilities and modeled road, air, and sea connections",
+                "caption": "Candidate physical facilities (28) and logistics hubs (20) linked by 72 modeled multimodal routes (56 road, 10 air, 6 sea). Routes represent geographic options rather than confirmed carrier schedules."
+              },
+              {
+                "src": "./images/gpu/transport_graph_statistics.png",
+                "alt": "Summary table of physical transport graph topology statistics",
+                "caption": "Reproducible topology summary of the physical transport graph (WCC/SCC computed on the directed graph; clustering and diameter on the undirected projection)."
+              }
+            ],
+            "figuresLayout": "two-column"
+          },
+          {
+            "title": "Limitations and open gaps",
+            "bullets": [
+              "Undisclosed allocations: firms rarely publish which specific factory supplies which customer or SKU; ETO provider data reflect headquarters nationality rather than verified site-level allocations.",
+              "Modeled routes and assumed times: transport edges are geographic options rather than live carrier schedules or customs queues, and manufacturing cycle times are transparent scenario assumptions (14 rows) rather than supplier quotes.",
+              "Non-interchangeable vendors: listing multiple candidate providers for a material category does not imply qualified drop-in redundancy without modeling qualification lead times.",
+              "Incomplete tier-two mechanical coverage: generic mechanical BOM items (shroud, fasteners, bracket, backplate) remain partially mapped (18 of 27 atomic BOM nodes have candidate vendors)."
+            ]
+          },
+          {
+            "title": "Further questions",
+            "bullets": [
+              "Which nodes produce the largest increase in expected end-to-end lead time under stochastic disruption simulations across the three-point cycle-time distributions?",
+              "How closely do static structural centrality metrics (betweenness, cut-vertex status) predict simulated downstream delay compared to capacity-weighted flow models?"
             ]
           }
+        ],
+        "_todos": [
+          "TODO: Add quantitative shortest lead-time path benchmarks, node-removal disruption simulation outputs, and centrality-vs-risk comparisons once available."
+        ],
+        "resources": [
+          { "label": "GitHub repository (gpu-supply-chain-database)", "url": "https://github.com/tianliu11/gpu-supply-chain-database" }
+        ]
+      }
+    },
+    {
+      "slug": "courseplanner-ai",
+      "title": "BruinPlanner",
+      "featured": false,
+      "kind": "Collaborative project (UCLA DataRes)",
+      "status": "Completed prototype",
+      "topics": [
+        "LLMs & NLP"
+      ],
+      "thumbnail": "",
+      "question": "How can semantic embeddings and retrieval-augmented generation help UCLA students discover relevant major electives and GEs from free-text interests?",
+      "approach": "Embeds UCLA course descriptions into a Pinecone vector index, ranks candidates by cosine similarity against a student's stated interests, and formats structured recommendations in a Streamlit chat interface.",
+      "finding": "Demonstrates an end-to-end local RAG prototype with match-percentage scoring, multi-step formatting prompts, and session-scoped follow-up chat across UCLA course descriptions.",
+      "tags": [
+        "RAG",
+        "Vector Embeddings",
+        "Cosine Similarity",
+        "LangChain / Pinecone"
+      ],
+      "links": {
+        "repo": "https://github.com/kaarya583/DataResRAG",
+        "demo": ""
+      },
+      "detail": {
+        "summary": "A collaborative UCLA DataRes project (with Derek Shi, Yulia Anashkina, and Rosie Chen) applying semantic embeddings and retrieval-augmented generation to turn natural-language academic interests into UCLA course suggestions.",
+        "meta": [
+          "Collaborative project (UCLA DataRes, Winter Quarter)",
+          "Completed local prototype",
+          "Python · LangChain · Pinecone · OpenAI embeddings · Streamlit"
+        ],
+        "sections": [
+          {
+            "title": "Motivation and research question",
+            "paragraphs": [
+              "University course catalogs are organized by department codes rather than intellectual themes. A student interested in machine learning, economics, or quantitative GEs often has to read dozens of short descriptions by hand to find electives that fit both their interests and degree requirements.",
+              "BruinPlanner explores a practical question: can semantic vector representations of course descriptions retrieve genuinely relevant classes from a single sentence of student interests, and present those matches clearly inside a conversational interface?"
+            ]
+          },
+          {
+            "title": "Approach and system components",
+            "paragraphs": [
+              "Within the four-person DataRes team, my focus was on the cosine-similarity ranking layer over course embeddings and prompt engineering to turn retrieved catalog snippets into clear, personalized natural-language recommendations."
+            ],
+            "bullets": [
+              "Catalog ingestion and vector index: scraped UCLA course descriptions and requirement worksheets are embedded into a shared vector space and stored in Pinecone for fast nearest-neighbor lookup.",
+              "Similarity scoring: a student's free-text interest statement is embedded with the same model and compared against course vectors using cosine similarity, surfaced in the UI as a relative match percentage.",
+              "Grounded generation and formatting: top retrieved course descriptions are passed as context to an LLM via LangChain, using step-by-step prompting (parse interests, inspect retrieved descriptions, format recommendations) to produce scannable output.",
+              "Session chat memory: Streamlit session state retains prior turns so follow-up questions (such as asking for a quantitative GE) build on earlier context within the open session."
+            ]
+          },
+          {
+            "title": "Illustrative text outputs",
+            "paragraphs": [
+              "The transcripts below illustrate the interaction flow demonstrated in the Winter Quarter presentation (match-percentage retrieval, structured suggestions, and follow-up turns)."
+            ],
+            "examples": [
+              {
+                "title": "Interest: coding and machine learning",
+                "text": "User: I like coding and machine learning.\n\nAssistant (workflow sketch):\n1) Parse interests: programming + ML.\n2) Retrieve closest catalog chunks (CS intro, ML, stats).\n3) Respect major filters if provided.\n4) Rank by embedding similarity and trim to top matches.\n\nTop matches:\n• CS M51A: Introduction to Machine Learning (match 94%)\n• CS 32: Introduction to Data Structures (match 89%)\n• STATS 100A: Introduction to Probability (match 84%)\n\nConsider pairing ML with linear algebra if you have not completed that sequence yet."
+              },
+              {
+                "title": "Interest: economics",
+                "text": "User: I'm interested in economics!\n\nAssistant:\n• ECON 1: Principles of Microeconomics (match 91%)\n• ECON 2: Principles of Macroeconomics (match 88%)\n• MGMT 1A: Principles of Accounting (match 76%)\n\nAsk for GE ideas if you want breadth outside the department."
+              },
+              {
+                "title": "Follow-up in the same chat",
+                "text": "User: What about a GE that still feels quantitative?\n\nAssistant:\nSearching retrieved GE-friendly entries that emphasize quantitative or formal reasoning:\n\n• STATS 12: Statistics for Life Sciences (quantitative GE)\n• PHILOS 31: Logic, First Course (formal reasoning)"
+              }
+            ]
+          },
+          {
+            "title": "Limitations and assumptions",
+            "bullets": [
+              "Similarity is not prerequisite awareness: cosine similarity measures semantic proximity between text strings; a high match score does not verify prerequisites, term availability, or exact degree-audit satisfaction.",
+              "Retrieval reduces but does not eliminate hallucinations: passing retrieved course text grounds the prompt, yet the language model can still overgeneralize, omit caveats, or misstate course details not explicit in the snippet.",
+              "Prototype scope: the demo runs locally on a focused subset of UCLA courses rather than a hosted university-wide catalog with live enrollment or BruinWalk grade distributions."
+            ]
+          }
+        ],
+        "_todos": [
+          "TODO: Add an actual Streamlit interface screenshot if available."
+        ],
+        "resources": [
+          { "label": "GitHub repository (DataResRAG)", "url": "https://github.com/kaarya583/DataResRAG" }
         ]
       }
     },
     {
       "slug": "clean-your-dishes",
       "title": "Clean Your Dishes",
+      "featured": false,
+      "kind": "Independent experimentation",
+      "status": "Working prototype",
       "topics": [
         "Computer Vision"
       ],
-      "bullets": [
-        "End-to-end tool on kitchen MP4s: text-guided detection, per-object masks, and geometric labels for in-sink versus outside a user-defined basin.",
-        "Interactive OpenCV viewer with masks, boxes, sink outline, and categorized lists so results are easy to scan.",
-        "Practical runtime choices: sink-centered crop, sparse inference on frames, and configurable thresholds for real household footage."
-      ],
-      "tech": [
-        "Computer Vision",
-        "Python",
-        "PyTorch",
-        "OpenCV",
+      "thumbnail": "",
+      "question": "Can open-vocabulary detection, segmentation masks, and a simple sink polygon settle the classic shared-kitchen debate over dishes left out?",
+      "approach": "Runs GroundingDINO + SAM on sink-cropped kitchen clips to classify dish masks by geometric sink overlap, alongside an earlier YOLOv8 + BoT-SORT tracking prototype for dwell-time alerts.",
+      "finding": "Separating \"what looks like a dish\" from a transparent geometric rule (fraction of object mask inside the sink polygon) makes the pipeline easy to inspect and tune on real household clips.",
+      "tags": [
         "GroundingDINO",
-        "SAM"
+        "SAM",
+        "OpenCV",
+        "Spatial Overlap"
       ],
       "links": {
         "repo": "",
         "demo": ""
       },
       "detail": {
-        "intro": [
-          "Dirty dishes getting left out is usually a roommate coordination problem, but it is hard to settle when everyone has a different memory of what happened. Clean Your Dishes turns sink-area video into a clear visual record so you can see what was left, where it was, and when it appeared."
+        "summary": "A practical, slightly tongue-in-cheek computer-vision experiment that turns sink-area kitchen video into an inspectable visual record of which dishes are sitting inside the basin versus outside.",
+        "meta": [
+          "Independent experimentation",
+          "Working local prototype",
+          "Python · PyTorch · GroundingDINO · SAM · OpenCV"
         ],
         "sections": [
           {
-            "title": "From sink footage to accountability",
+            "title": "Motivation and framing",
+            "paragraphs": [
+              "Dirty dishes left in a shared sink are a universal roommate coordination problem, mostly because nobody remembers when a bowl showed up or whether it was actually rinsed and moved. Rather than treating this as formal research, Clean Your Dishes started as a playful excuse to test whether off-the-shelf vision models plus simple geometry can produce a clear visual timeline on messy home footage.",
+              "The project deliberately avoids training a fragile \"clean vs. dirty\" classifier. Instead, it asks a concrete, inspectable question: which dish-like objects appear around the sink, and what fraction of each object sits inside the basin?"
+            ]
+          },
+          {
+            "title": "How the pipeline works",
             "bullets": [
-              "Load kitchen MP4s and define the sink once with a polygon, so every frame uses the same reference for what counts as in the basin.",
-              "Use a short text prompt (cups, bowls, plates, and similar) to find dish-like objects in each frame.",
-              "Refine each detected box into an object mask, then measure what fraction of that object lies inside the sink region.",
-              "Apply one threshold to split objects into two groups: in sink and outside.",
-              "Render the result in an OpenCV viewer with masks, boxes, the sink outline, and side lists, so anyone can quickly review likely dishes left out and connect them back to specific clips."
+              "Define the sink once: a calibration step saves a 2D polygon around the basin in image coordinates (or falls back to a default rectangle), rasterized into a binary sink mask.",
+              "Text-prompted detection: GroundingDINO proposes bounding boxes on a padded crop around the sink using a plain-language list of dish nouns (cups, mugs, bowls, plates), followed by non-maximum suppression to merge duplicate boxes.",
+              "Per-object segmentation: Segment Anything (SAM) converts each box into a pixel-level boolean mask so oddly shaped or partially occluded dishes are represented as shapes rather than rough rectangles.",
+              "Geometric classification: for each object mask, overlap is computed as (pixels inside both object and sink) divided by (total object pixels), measuring what portion of that dish sits in the basin rather than symmetric IoU with the whole sink. Crossing a threshold sorts items into IN SINK vs. OUTSIDE.",
+              "Interactive viewer: an OpenCV window displays the cropped sink view with semi-transparent colored masks, bounding boxes, the sink outline, and a live sidebar listing categorized items. A parallel prototype also explored YOLOv8 + BoT-SORT tracking with an object-permanence \"covered\" state for dwell-time alerts."
+            ]
+          },
+          {
+            "title": "Runtime trade-offs and documented failure cases",
+            "bullets": [
+              "Sparse inference for smooth playback: running GroundingDINO and SAM on every frame is heavy on consumer hardware, so detection runs only every Nth frame while intermediate frames reuse the cached masks and boxes.",
+              "Sink-centered cropping: resizing to a fixed working resolution and cropping around the calibrated sink polygon focuses model capacity on relevant pixels and keeps polygon coordinates consistent.",
+              "Occlusion and strict exit failures: in the dwell-time tracking prototype, requiring a dish ID to be actively seen outside the polygon before check-out means that blocking the camera while removing a plate leaves it falsely marked as covered in the sink.",
+              "Library glue: GroundingDINO expects older Hugging Face BERT helper signatures, requiring a small startup compatibility patch without altering detection semantics."
             ]
           }
-        ]
+        ],
+        "_todos": [
+          "TODO: Export one sanitized, annotated demo frame or short GIF from the OpenCV viewer and link a public repository if published."
+        ],
+        "resources": []
       }
     },
     {
       "slug": "analogy-llm",
       "title": "Analogy LLM",
+      "featured": false,
+      "kind": "Collaborative research prototype (UCLA DataRes)",
+      "status": "Prototype / ongoing",
       "topics": [
         "LLMs & NLP"
       ],
-      "bullets": [
-        "Interdisciplinary teaching assistant that explains math ideas through analogies from other domains.",
-        "Generation model proposes multiple analogies; a learned reward model scores quality; PPO nudges outputs toward clearer and more faithful analogies.",
-        "RLAIF-oriented workflow designed for educational usefulness, not just fluent wording."
-      ],
-      "tech": [
-        "LLMs",
-        "RLAIF / PPO",
-        "Mistral-7B",
-        "BERT",
-        "Education",
-        "Research"
+      "thumbnail": "",
+      "question": "How can language models translate abstract mathematical concepts into analogies from other scientific domains without losing mathematical faithfulness?",
+      "approach": "Explores an RLAIF architecture pairing multi-candidate analogy generation with a learned reward scorer and PPO updates, separating fluency from conceptual accuracy.",
+      "finding": "Implemented multi-candidate rollout generation (3 varied-temperature analogies per prompt) and a small-scale TRL PPO training prototype; full Mistral-7B + BERT reward-model training remains ongoing.",
+      "tags": [
+        "RLAIF",
+        "PPO",
+        "Reward Modeling",
+        "Pedagogy"
       ],
       "links": {
         "repo": "",
         "demo": ""
       },
       "detail": {
-        "intro": [
-          "Can we explain hard math by connecting it to fields people already understand. That question drives this project. Inspired by interdisciplinary breakthroughs, the system generates several candidate analogies, scores them for quality, and improves over time with reinforcement learning so final answers are easier to understand while staying faithful to the original concept."
+        "summary": "A collaborative UCLA DataRes exploration (Spring 2025, with Derek Shi, Cash, Harsh, and Daniel) investigating whether Reinforcement Learning from AI Feedback (RLAIF) can steer language models toward clearer, more mathematically faithful cross-disciplinary analogies.",
+        "meta": [
+          "Collaborative prototype (UCLA DataRes, Spring 2025)",
+          "Partially implemented · full RLAIF loop proposed/ongoing",
+          "PyTorch · Hugging Face Transformers · TRL (PPO) · OpenAI API"
         ],
         "sections": [
           {
-            "title": "Project goal",
-            "bullets": [
-              "Input: a math topic plus a target domain (for example chemistry, biology, or economics).",
-              "Output: an analogy that keeps the core math idea intact while translating it into familiar language.",
-              "Success criterion: the analogy should improve comprehension without introducing major conceptual drift."
+            "title": "Motivation and research question",
+            "paragraphs": [
+              "Many breakthroughs happen when intuition from one field illuminates a problem in another, yet teaching abstract mathematics through analogies walks a thin line: an analogy that sounds vivid can easily smuggle in subtle mathematical falsehoods.",
+              "This project asks whether preference-based reinforcement learning can push a language model beyond surface fluency, rewarding cross-domain analogies that preserve the actual mathematical definition and its boundaries."
             ]
           },
           {
-            "title": "System at a high level",
+            "title": "Architecture: implemented vs. proposed",
             "bullets": [
-              "Generation model: Mistral-7B creates multiple candidate analogies per prompt.",
-              "Reward model: BERT-based scorer estimates which candidate is clearer, more relevant, and more accurate.",
-              "Selection loop: choose the best candidate, then use that signal to improve future generation behavior."
+              "Implemented rollout generator: a Python pipeline (multi_analogy_train.py) generates three diverse candidate analogies per math prompt using varied temperature, top-p, and penalty settings (prototyped with gpt-4o-mini across biology, physics, chemistry, CS, and ecology).",
+              "Implemented PPO training loop prototype: a trl.PPOTrainer script (train_from_rollouts.py) loads saved prompt-response-reward rollouts and updates a local causal LM (prototyped on gpt2 for fast iteration).",
+              "Proposed full RLAIF architecture (Spring 2025 design): replace the closed API and small prototype with open-weights Mistral-7B as the analogy generator, train a BERT-based reward model to score candidate analogies on faithfulness, clarity, and domain relevance, and run PPO updates over multi-candidate rollouts.",
+              "Why Proximal Policy Optimization (PPO)? PPO constrains policy updates so the generator gradually shifts toward higher-scoring analogy styles without collapsing into repetitive templates or drifting far from coherent language."
             ]
           },
           {
-            "title": "RLAIF in this project",
-            "bullets": [
-              "RLAIF stands for Reinforcement Learning from AI Feedback: feedback comes from a model-based evaluator rather than only human labels.",
-              "Here, BERT acts as the evaluator and produces a preference signal over generated analogies.",
-              "PPO (Proximal Policy Optimization) is the reinforcement-learning update method we use to nudge the generator toward higher-scoring analogy styles without destabilizing training.",
-              "We chose AI feedback because it scales much faster than fully manual ranking while still letting us enforce a strict quality rubric.",
-              "To avoid AI-to-AI drift, we constrain the evaluator with explicit prompting at the start: score faithfulness to the source concept first, then clarity, then domain relevance, and penalize confident but unsupported analogies."
-            ]
-          },
-          {
-            "title": "Example outputs",
+            "title": "Illustrative analogy examples",
+            "paragraphs": [
+              "These short examples illustrate the target pedagogical style and why checking mathematical boundaries matters when grading analogies."
+            ],
             "examples": [
               {
-                "title": "Ex: eigenvectors through protein folding intuition",
-                "text": "Prompt: Explain eigenvectors using a chemistry or biology analogy.\n\nAssistant:\nThink of a protein folding process where most perturbations change the shape unpredictably, but a few privileged directions in configuration space preserve the folding pattern and only scale its intensity. Eigenvectors are those privileged directions for a linear transformation: the operation stretches or shrinks them but does not rotate them into a different direction."
+                "title": "Ex: eigenvectors through structural invariants",
+                "text": "Prompt: Explain eigenvectors using a physics or biology analogy.\n\nTarget response:\nWhen a linear transformation acts on a space, most directions get both rotated and stretched. Eigenvectors are the special directions that stay on the same line after the transformation: they are only scaled (stretched, shrunk, or flipped) by their corresponding eigenvalue, much like a vibrating string's normal modes preserve their spatial shape while oscillating in amplitude."
               },
               {
-                "title": "Ex: gradient descent with hiking",
-                "text": "Prompt: Explain gradient descent for a beginner.\n\nAssistant:\nImagine hiking in fog and trying to reach the valley floor. At each step you feel the local slope and move in the steepest downhill direction. Repeating that local rule gets you to a low point even without seeing the full map. Gradient descent does the same with a loss surface: it follows local slope information to reduce error step by step."
-              },
-              {
-                "title": "Ex: why RLAIF changes output style",
-                "text": "Prompt: Why use RLAIF for analogies?\n\nAssistant:\nA base model can produce fluent analogies, but some are shallow or slightly misleading. In RLAIF, a reward model scores candidates for clarity and faithfulness, then PPO increases the chance of high-scoring patterns. Over time, the model shifts from \"sounds good\" analogies to analogies that are more consistently educational."
+                "title": "Ex: gradient descent with hiking in fog (with caveat)",
+                "text": "Prompt: Explain gradient descent for a beginner.\n\nTarget response:\nImagine hiking down a foggy mountain where you can only feel the slope right under your feet. Taking small steps in the steepest downhill direction moves you toward a lower valley, specifically a local minimum or flat saddle point, not necessarily the lowest point in the entire mountain range unless the terrain is convex."
               }
             ]
+          },
+          {
+            "title": "Limitations, faithfulness, and evaluator bias",
+            "bullets": [
+              "Faithfulness vs. fluency: base LLMs frequently overstate isomorphism (for example, implying gradient descent always finds a global minimum or glossing over linearity assumptions in eigenvectors).",
+              "Risk of AI-to-AI drift: relying solely on an automated evaluator scales faster than human annotation, but a reward model can over-reward confident tone, length, or familiar cliches unless anchored by rubric constraints (scoring mathematical accuracy first, then clarity and scope) and periodic human spot-checks.",
+              "Compute bottleneck: generating multiple candidate analogies per prompt and scoring each rollout during PPO makes training slow on student compute budgets."
+            ]
           }
-        ]
+        ],
+        "_todos": [
+          "TODO: Add quantitative reward-model validation accuracy, human-agreement checks, Mistral-7B vs. baseline comparisons, and a public repo link once available."
+        ],
+        "resources": []
       }
     }
-  ],
-  "contact": {
-    "email": "kaarya583@gmail.com",
-    "github": "https://github.com/kaarya583",
-    "linkedin": "https://www.linkedin.com/in/aaryakhanna/"
-  }
+  ]
 }

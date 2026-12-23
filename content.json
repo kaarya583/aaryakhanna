@@ -5,9 +5,8 @@
   "cvUrl": "./Resume_Aarya_Khanna.pdf",
   "cvReady": true,
   "about": {
-    "question": "How can mathematical representations reveal underlying structure in complex systems, and how do those representations shape what we can infer?",
     "paragraphs": [
-      "I am a Statistics & Data Science student at UCLA drawn to problems where observations are linked rather than independent. Across coursework, research, and independent projects, I keep returning to the same thread: how choosing a representation, distance metric, or dependence model determines what a statistical method can actually see.",
+      "I am a Statistics & Data Science student at UCLA interested in problems where observations are structured and dependent rather than independent. Much of my coursework and project work focuses on how choices of representation, distance metric, and dependence structure affect statistical modeling and inference.",
       "That curiosity connects areas that are often taught separately. Spatial statistics and geostatistics treat proximity as covariance; networks turn relationships into graphs and spectra; clustering and manifold learning look for lower-dimensional organization when labels do not exist; stochastic processes and computational inference ask how to reason when distributions are intractable or data are incomplete; and language models encode semantic structure in high-dimensional spaces where geometry and meaning do not always align.",
       "I care as much about assumptions, validation, and where a model breaks down as I do about predictive accuracy. Most of the projects here are exploratory investigations aimed at understanding a system clearly enough to ask better next questions."
     ],
@@ -36,49 +35,37 @@
     }
   ],
   "notes": {
-    "intro": "Short working notes and questions I am actively studying. Each topic connects recurring mathematical ideas across the projects above.",
+    "intro": "Topics I am interested in exploring further, connecting recurring ideas across spatial statistics, networks, machine learning, and inference.",
     "items": [
-      {
-        "title": "Effective resistance and graph distance",
-        "theme": "Networks & Geometry",
-        "summary": "Why electrical resistance on a graph Laplacian captures parallel-path redundancy that shortest-path and Euclidean distances miss.",
-        "status": "In progress"
-      },
       {
         "title": "Spatial covariance and Gaussian processes",
         "theme": "Spatial Statistics",
-        "summary": "Connecting empirical variograms, parametric covariance kernels, and kriging variance to the Gaussian process perspective.",
-        "status": "In progress"
+        "summary": "Connecting empirical variograms, parametric covariance kernels, and kriging variance to the Gaussian process perspective."
       },
       {
         "title": "Graph Laplacians and manifold learning",
         "theme": "Structure & Spectra",
-        "summary": "How spectral decomposition and quadratic smoothness link clustering, dimensionality reduction, and neighborhood geometry.",
-        "status": "In progress"
+        "summary": "How spectral decomposition and quadratic smoothness link clustering, dimensionality reduction, and neighborhood geometry."
       },
       {
         "title": "Langevin dynamics, sampling, and diffusion",
         "theme": "Computational Inference",
-        "summary": "Tracing the mathematical bridge from MCMC and Hamiltonian dynamics to score-based stochastic diffusion.",
-        "status": "In progress"
+        "summary": "Tracing the mathematical bridge from MCMC and Hamiltonian dynamics to score-based stochastic diffusion."
       },
       {
         "title": "Similarity metrics and representations",
         "theme": "Representation Learning",
-        "summary": "How preprocessing, embedding geometry, and distance functions quietly determine downstream cluster and neighbor structure.",
-        "status": "In progress"
+        "summary": "How preprocessing, embedding geometry, and distance functions quietly determine downstream cluster and neighbor structure."
       },
       {
         "title": "Statistical uncertainty and model assumptions",
         "theme": "Inference",
-        "summary": "Separating epistemic uncertainty from noise, and checking what breaks when independence or stationarity fails.",
-        "status": "In progress"
+        "summary": "Separating epistemic uncertainty from noise, and checking what breaks when independence or stationarity fails."
       },
       {
         "title": "Reward modeling and mathematical reasoning",
         "theme": "Language Models",
-        "summary": "Where automated preference models help steer explanations and where evaluator bias rewards surface fluency over accuracy.",
-        "status": "In progress"
+        "summary": "Where automated preference models help steer explanations and where evaluator bias rewards surface fluency over accuracy."
       }
     ]
   },

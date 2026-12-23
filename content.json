@@ -1,46 +1,11 @@
 {
   "name": "Aarya Khanna",
-  "tagline": "Statistics | Machine Learning",
+  "tagline": "Structure | Uncertainty | Dynamics",
   "heroSubtitle": "Statistics & Data Science @ UCLA",
   "heroLocation": "St. Louis \u2192 Los Angeles",
   "about": [
-    "I am a UCLA Statistics & Data Science student interested in leveraging statistics to parameterize natural problems.",
-    "My background is in machine learning, natural language processing, and data science with research interests in high-dimensional statistics, clustering, manifold learning."
-  ],
-  "experience": [
-    {
-      "role": "Data Science Intern",
-      "organization": "LPL Financial",
-      "highlights": [
-        "Productionized a live firm-wide asset attrition forecast, attaining 0.53% walk-forward MAE across a $2T portfolio.",
-        "Designed a client-level KNN decaying regression framework, improving test accuracy by 68% over prior forecasts.",
-        "Automated an end-to-end forecasting workflow supporting executive deliverables and further business planning."
-      ],
-      "software": "Python (scikit-learn, SciPy, Matplotlib), SQL, Microsoft Office (Excel, Word, PowerPoint), GitHub, Tableau",
-      "methods": "Time-series forecasting, KNN regression, exponential regression, walk-forward validation, regularization"
-    },
-    {
-      "role": "Data Science Intern",
-      "organization": "AFB International",
-      "highlights": [
-        "Built classification algorithms and data pipelines to predict and optimize flavor performance using ingredient ratios and trial metadata.",
-        "Restructured trial processes to boost statistical power by blocking on key features correlating with historical flavor preferences.",
-        "Used I-optimal trial selection to identify which trials to prioritize for maximum information gain and reduced uncertainty in the model feedback loop."
-      ],
-      "software": "Python (Pandas, NumPy, scikit-learn, matplotlib), SQL, Microsoft Office (Excel, Word, PowerPoint)",
-      "methods": "XGBoost/SHAP, Random Forest, logistic/linear regression, K-means clustering, ANOVA/chi-square tests, regularization, dimension reduction (UMAP, PCA)"
-    },
-    {
-      "role": "Research Intern",
-      "organization": "UCLA Artificial Intelligence & Cultural Heritage Laboratory",
-      "highlights": [
-        "Clustered questions from 15,000+ large-scale text documents into groups of semantic similarity, leveraging automated pronoun disambiguation.",
-        "Built a hybrid pipeline: initial embedding screenings to filter unlikely matches, then a cross-attention model with the right context window to maximize cluster assignment quality.",
-        "Automated cluster quality evaluation by comparing each vector\u2019s distance to its cluster centroid, reverse-engineering a \u201ccluster theme\u201d, then used it as a baseline for an LLM to grade compactness with contextual reasoning."
-      ],
-      "software": "Python (PyTorch, Pandas, NumPy, scikit-learn, matplotlib, NLTK, Hugging Face, SBERT), Linux",
-      "methods": "K-means / HDBSCAN / DBSCAN clustering, logistic/linear regression, LLMs, API text embeddings, dimension reduction (UMAP/PCA), silhouette scores"
-    }
+    "I am a UCLA Statistics & Data Science student interested in how mathematical representations uncover hidden structure, model dependence across space and networks, and support decisions under uncertainty.",
+    "My work sits across statistical learning, geostatistics, network analysis, and computational inference, with recurring interests in clustering, manifold learning, stochastic processes, and interpretability."
   ],
   "programming": {
     "languages": "Python, SQL, R, C++, Java, Tableau, MATLAB",
@@ -50,6 +15,10 @@
     {
       "slug": "transit-deserts",
       "title": "Transit Deserts",
+      "topics": [
+        "Geospatial",
+        "Networks"
+      ],
       "bullets": [
         "LA County screening: job accessibility, desert mapping, rail corridor ranking.",
         "Census + LEHD + GTFS; Laplacian pseudoinverse and effective resistance.",
@@ -296,6 +265,9 @@
     {
       "slug": "courseplanner-ai",
       "title": "BruinPlanner",
+      "topics": [
+        "LLMs & NLP"
+      ],
       "bullets": [
         "UCLA course assistant built with retrieval-augmented generation: catalog text in, ranked courses and GE ideas out.",
         "Streamlit UI shows match scores, readable answers, and a chat that remembers the thread for one session.",
@@ -380,6 +352,10 @@
     {
       "slug": "vertical-los-angeles",
       "title": "Vertical Los Angeles",
+      "topics": [
+        "Geospatial",
+        "Statistics"
+      ],
       "bullets": [
         "Footprints and kriging: a height field over the city, with a simple read on how uncertain each place is.",
         "Regression-kriging with context layers plus LEHD jobs on the same grid.",
@@ -527,8 +503,97 @@
       }
     },
     {
+      "slug": "traffic-collision-geostatistics",
+      "title": "Traffic Collision Geostatistics",
+      "topics": [
+        "Geospatial",
+        "Statistics"
+      ],
+      "bullets": [
+        "Spatial dependence study of traffic collisions treating geographic correlation as predictive information rather than noise.",
+        "Combines Moran\u2019s I, Mantel tests, directional variograms, covariance modeling, and kriging prediction surfaces."
+      ],
+      "tech": [
+        "Geostatistics",
+        "Spatial Statistics",
+        "Kriging",
+        "Python"
+      ],
+      "links": {
+        "repo": "",
+        "demo": ""
+      },
+      "detail": {
+        "intro": [
+          "Introductory statistics usually treats observations as independent, but urban traffic collisions cluster along corridors, intersections, and land-use patterns. This project models that spatial dependence directly so nearby observations inform predictions at unobserved locations."
+        ],
+        "sections": [
+          {
+            "title": "Spatial dependence and testing",
+            "bullets": [
+              "Tested spatial autocorrelation with Moran\u2019s I and compared it against a Mantel test, interpreting the contrast through their different hypotheses and distance constructions.",
+              "Checked both scale and direction of correlation using directional variograms rather than assuming uniform dependence in every direction."
+            ]
+          },
+          {
+            "title": "Covariance models and kriging",
+            "bullets": [
+              "Fit parametric covariance models to capture how collision intensity varies with distance.",
+              "Used kriging to generate continuous prediction surfaces alongside uncertainty estimates across the study area."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gpu-supply-chain-network",
+      "title": "GPU Supply Chain Network",
+      "topics": [
+        "Networks",
+        "Statistics"
+      ],
+      "bullets": [
+        "Models an interconnected GPU hardware supply chain as a directed network to analyze bottlenecks and resilience.",
+        "Combines shortest lead-time routing, simulated node disruptions, and graph-based propagation analysis."
+      ],
+      "tech": [
+        "Network Science",
+        "Graph Theory",
+        "Simulation",
+        "Python"
+      ],
+      "links": {
+        "repo": "",
+        "demo": ""
+      },
+      "detail": {
+        "intro": [
+          "Hardware supply chains behave like coupled systems where a single bottleneck can delay downstream assembly across regions. This project represents the GPU supply chain as a graph to study how topology, lead times, and local disruptions shape system-wide behavior."
+        ],
+        "sections": [
+          {
+            "title": "Network formulation and routing",
+            "bullets": [
+              "Represented suppliers, fabrication steps, and logistics links as nodes and weighted edges parameterized by lead time.",
+              "Computed shortest lead-time paths to identify critical pathways and structural dependencies."
+            ]
+          },
+          {
+            "title": "Disruptions and resilience",
+            "bullets": [
+              "Simulated localized disruptions to observe how delays propagate across connected components.",
+              "Explored graph-based prediction and centrality measures to pinpoint which nodes carry the highest systemic risk."
+            ]
+          }
+        ]
+      }
+    },
+    {
       "slug": "clean-your-dishes",
       "title": "Clean Your Dishes",
+      "topics": [
+        "Computer Vision"
+      ],
       "bullets": [
         "End-to-end tool on kitchen MP4s: text-guided detection, per-object masks, and geometric labels for in-sink versus outside a user-defined basin.",
         "Interactive OpenCV viewer with masks, boxes, sink outline, and categorized lists so results are easy to scan.",
@@ -567,6 +632,9 @@
     {
       "slug": "analogy-llm",
       "title": "Analogy LLM",
+      "topics": [
+        "LLMs & NLP"
+      ],
       "bullets": [
         "Interdisciplinary teaching assistant that explains math ideas through analogies from other domains.",
         "Generation model proposes multiple analogies; a learned reward model scores quality; PPO nudges outputs toward clearer and more faithful analogies.",

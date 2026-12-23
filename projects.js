@@ -303,6 +303,65 @@ function renderTOC(projects) {
   `;
 }
 
+function setupImageLightbox() {
+  let lb = document.getElementById("image-lightbox");
+  if (!lb) {
+    lb = document.createElement("div");
+    lb.id = "image-lightbox";
+    lb.className = "lightbox";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", "Enlarged figure");
+    lb.hidden = true;
+    lb.innerHTML = `
+      <div class="lightbox-backdrop" data-close="true"></div>
+      <div class="lightbox-content">
+        <button type="button" class="lightbox-close" aria-label="Close enlarged figure" data-close="true">&times;</button>
+        <img class="lightbox-img" src="" alt="" />
+        <p class="lightbox-caption"></p>
+      </div>
+    `;
+    document.body.appendChild(lb);
+
+    lb.addEventListener("click", (e) => {
+      if (e.target.closest("[data-close='true']")) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !lb.hidden) close();
+    });
+  }
+
+  const imgEl = lb.querySelector(".lightbox-img");
+  const capEl = lb.querySelector(".lightbox-caption");
+
+  function open(src, alt, caption) {
+    imgEl.src = src;
+    imgEl.alt = alt || caption || "";
+    capEl.textContent = caption || "";
+    capEl.hidden = !caption;
+    lb.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function close() {
+    lb.hidden = true;
+    imgEl.src = "";
+    document.body.style.overflow = "";
+  }
+
+  const root = document.getElementById("projects-detail-root");
+  if (!root || root.dataset.lightboxBound) return;
+  root.dataset.lightboxBound = "true";
+
+  root.addEventListener("click", (e) => {
+    const img = e.target.closest(".project-figure-img");
+    if (!img) return;
+    const figure = img.closest("figure");
+    const cap = figure?.querySelector("figcaption")?.textContent?.trim() || "";
+    open(img.currentSrc || img.src, img.alt, cap);
+  });
+}
+
 function apply(data) {
   const name = data.name || "Portfolio";
   const el = document.getElementById("projects-detail-root");
@@ -317,6 +376,7 @@ function apply(data) {
   }
 
   renderKatexInjections();
+  setupImageLightbox();
 
   document.title = `${name} — Projects`;
 

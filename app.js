@@ -166,6 +166,66 @@ function renderProjects(projects) {
   return `<ol class="projects-list">${items}</ol>`;
 }
 
+function getProjectTopics(p) {
+  if (Array.isArray(p.topics) && p.topics.length) return p.topics;
+  if (Array.isArray(p.tech) && p.tech.length) return p.tech;
+  return [];
+}
+
+function setupProjectFilters(projects) {
+  const filterEl = document.getElementById("project-filters");
+  const gridEl = document.getElementById("projects-grid");
+  if (!gridEl) return;
+
+  if (!filterEl || !Array.isArray(projects) || !projects.length) {
+    gridEl.innerHTML = renderProjects(projects);
+    return;
+  }
+
+  const seen = new Set();
+  const topics = [];
+  projects.forEach((p) => {
+    getProjectTopics(p).forEach((t) => {
+      if (!seen.has(t)) {
+        seen.add(t);
+        topics.push(t);
+      }
+    });
+  });
+
+  let active = "All";
+
+  function render() {
+    const filtered =
+      active === "All"
+        ? projects
+        : projects.filter((p) => getProjectTopics(p).includes(active));
+
+    const buttons = ["All", ...topics]
+      .map((label) => {
+        const isOn = label === active;
+        const count =
+          label === "All"
+            ? projects.length
+            : projects.filter((p) => getProjectTopics(p).includes(label)).length;
+        return `<button type="button" class="filter-pill${isOn ? " is-active" : ""}" data-filter="${esc(label)}" aria-pressed="${isOn ? "true" : "false"}">${esc(label)} <span class="filter-count">${count}</span></button>`;
+      })
+      .join("");
+
+    filterEl.innerHTML = buttons;
+    gridEl.innerHTML = renderProjects(filtered);
+  }
+
+  filterEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    active = btn.getAttribute("data-filter") || "All";
+    render();
+  });
+
+  render();
+}
+
 function setVisible(el, show) {
   if (!el) return;
   el.hidden = !show;
@@ -207,15 +267,14 @@ function applyContent(data) {
     paras.map((p) => `<p>${esc(p)}</p>`).join("") ||
     "<p>Edit <code>about</code> in <code>content.json</code>.</p>";
 
-  document.getElementById("experience-body").innerHTML = renderExperience(
-    data.experience
-  );
+  const expEl = document.getElementById("experience-body");
+  if (expEl) {
+    expEl.innerHTML = renderExperience(data.experience);
+  }
   document.getElementById("programming-body").innerHTML = renderProgramming(
     data.programming
   );
-  document.getElementById("projects-grid").innerHTML = renderProjects(
-    data.projects
-  );
+  setupProjectFilters(data.projects || []);
   document.getElementById("contact-body").innerHTML = renderContact(
     data.contact || {}
   );
